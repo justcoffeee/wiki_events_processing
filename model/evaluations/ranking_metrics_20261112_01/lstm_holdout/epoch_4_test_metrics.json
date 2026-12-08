@@ -1,0 +1,20 @@
+{
+  "epoch": 4,
+  "split": "test",
+  "n_pairs": 116074,
+  "loss": 0.5692495263284023,
+  "pairwise_accuracy": 0.6955218222857832,
+  "macro_f1": 0.6955218149637568,
+  "confusion_matrix": [
+    [
+      40375,
+      17578
+    ],
+    [
+      17764,
+      40357
+    ]
+  ],
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\lstm\\checkpoint_epoch_04.pt",
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\ranking_metrics_20261112_01\\lstm_holdout\\epoch_4_test_predictions.csv"
+}

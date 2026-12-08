@@ -1,0 +1,32 @@
+{
+  "probe": "synthetic sentences; no dataset or gold labels used",
+  "results": [
+    {
+      "batch_size": 128,
+      "input_tokens": 160,
+      "pairs_per_second": 97.56154571022701,
+      "elapsed_seconds": 3.935977000001003,
+      "allocated_gib": 0.9286532402038574,
+      "reserved_gib": 1.75,
+      "peak_allocated_gib": 1.58616304397583
+    },
+    {
+      "batch_size": 256,
+      "input_tokens": 160,
+      "pairs_per_second": 105.08784872079843,
+      "elapsed_seconds": 7.3081712999992305,
+      "allocated_gib": 0.9286532402038574,
+      "reserved_gib": 2.56640625,
+      "peak_allocated_gib": 2.234555721282959
+    },
+    {
+      "batch_size": 512,
+      "input_tokens": 160,
+      "pairs_per_second": 111.93624006823988,
+      "elapsed_seconds": 13.722097500001837,
+      "allocated_gib": 0.9286532402038574,
+      "reserved_gib": 4.1484375,
+      "peak_allocated_gib": 3.5388712882995605
+    }
+  ]
+}

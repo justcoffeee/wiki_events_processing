@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-04T19:57:36.813544+00:00",
+  "processed": 553823,
+  "expected": 553823,
+  "elapsed_seconds": 9544.36570809997,
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_1\\adapter",
+  "split": "train",
+  "errors": 0
+}

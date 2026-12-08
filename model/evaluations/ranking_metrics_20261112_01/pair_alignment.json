@@ -1,0 +1,95 @@
+{
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "all_source_pair_alignment": [
+    {
+      "run": "model/qwen/few_shot/runs/all_data_3shot_20261023_01",
+      "pairs": 796766,
+      "mismatched_pair_ids_or_source_rows": 0
+    },
+    {
+      "run": "model/qwen/CoT/runs/all_data_20261023_01",
+      "pairs": 796766,
+      "mismatched_pair_ids_or_source_rows": 0
+    },
+    {
+      "run": "model/Llama/zero_shot/runs/all_data_20261026_01",
+      "pairs": 796766,
+      "mismatched_pair_ids_or_source_rows": 0
+    },
+    {
+      "run": "model/Llama/few_shot/runs/all_data_20261028_01",
+      "pairs": 796766,
+      "mismatched_pair_ids_or_source_rows": 0
+    },
+    {
+      "run": "model/Llama/CoT_zero_shot/runs/all_data_20261029_04",
+      "pairs": 796766,
+      "mismatched_pair_ids_or_source_rows": 0
+    }
+  ],
+  "qwen_partition_alignment": [
+    {
+      "variant": "zero_shot",
+      "split": "train",
+      "pairs": 553823,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "few_shot",
+      "split": "train",
+      "pairs": 553823,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "cot",
+      "split": "train",
+      "pairs": 553823,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "zero_shot",
+      "split": "validation",
+      "pairs": 117282,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "few_shot",
+      "split": "validation",
+      "pairs": 117282,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "cot",
+      "split": "validation",
+      "pairs": 117282,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "zero_shot",
+      "split": "test",
+      "pairs": 116074,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "few_shot",
+      "split": "test",
+      "pairs": 116074,
+      "missing": 0,
+      "gold_mismatch": 0
+    },
+    {
+      "variant": "cot",
+      "split": "test",
+      "pairs": 116074,
+      "missing": 0,
+      "gold_mismatch": 0
+    }
+  ]
+}

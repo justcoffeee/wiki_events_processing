@@ -1,0 +1,34 @@
+{
+  "origin": "Manually authored synthetic demonstration set, fixed before inference; no rows sampled from data_ai.csv or any evaluation output.",
+  "source_file": "C:\\Code\\wiki_events_processing\\model\\Llama\\few_shot\\synthetic_examples.json",
+  "source_sha256": "0fb3bfe6ff5c48899d5fe816b02af966778e19079a04696093334c6301b43784",
+  "shots": 3,
+  "label_counts": {
+    "A_BEFORE_B": 2,
+    "B_BEFORE_A": 1
+  },
+  "selection": "fixed first N examples, no evaluation-based selection",
+  "balance": "even: equal; odd: absolute label-count difference one",
+  "checked_source_rows_for_overlap": 160644,
+  "evaluation_overlap": false,
+  "examples": [
+    {
+      "id": "synthetic_01",
+      "A": "Cô nhập học chương trình cử nhân ngành sinh học.",
+      "B": "Cô nhận bằng cử nhân ngành sinh học.",
+      "label": "A_BEFORE_B"
+    },
+    {
+      "id": "synthetic_02",
+      "A": "Ông nghỉ hưu, kết thúc công việc tại nhà máy.",
+      "B": "Ông được tuyển dụng vào làm việc tại nhà máy.",
+      "label": "B_BEFORE_A"
+    },
+    {
+      "id": "synthetic_03",
+      "A": "Bà thành lập một công ty xuất bản.",
+      "B": "Bà giải thể công ty xuất bản do mình sáng lập.",
+      "label": "A_BEFORE_B"
+    }
+  ]
+}

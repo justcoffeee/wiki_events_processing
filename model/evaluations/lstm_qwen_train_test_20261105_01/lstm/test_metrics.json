@@ -1,0 +1,33 @@
+{
+  "n_pairs": 116074,
+  "loss": 0.5692504034123369,
+  "pairwise_accuracy": 0.6955648982545617,
+  "macro_f1": 0.6955648900975322,
+  "confusion_matrix": [
+    [
+      40378,
+      17575
+    ],
+    [
+      17762,
+      40359
+    ]
+  ],
+  "ranking_evaluated_persons": 2313,
+  "kendall_tau_b_mean": 0.4102805368929014,
+  "exact_match_count": 98,
+  "exact_match": 0.04236921746649373,
+  "split": "test",
+  "model": "LSTM",
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\lstm\\checkpoint_epoch_04.pt",
+  "excluded_same_year_pairs": 10587,
+  "excluded_rows": {
+    "source_rows": 160644,
+    "duplicate_person_year_masked_text": 22,
+    "identical_masked_text_across_people": 1160,
+    "conflicting_year_for_identical_masked_text": 14
+  },
+  "invalid_predictions": 0,
+  "uncertain": 0,
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\lstm\\test_predictions.csv"
+}

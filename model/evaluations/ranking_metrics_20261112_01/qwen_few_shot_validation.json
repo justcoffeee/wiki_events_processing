@@ -1,0 +1,25 @@
+{
+  "expected_persons": 2314,
+  "evaluated_persons": 15,
+  "excluded_persons": 2299,
+  "excluded_incomplete_persons": 2297,
+  "excluded_no_pair_persons": 2,
+  "expected_pairs": 117282,
+  "observed_pairs": 117282,
+  "invalid_or_uncertain_pairs": 61520,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 117127,
+  "evaluated_ranking_pairs": 155,
+  "pair_coverage": 1.0,
+  "person_coverage": 0.00648228176318064,
+  "kendall_tau_b_mean": 0.020339660368291053,
+  "spearman_rho_mean": -0.00018888823266582274,
+  "exact_match_count": 3,
+  "exact_match_persons": 15,
+  "exact_match": 0.2,
+  "sources": {
+    "predictions": "model\\evaluations\\lstm_qwen_train_test_20261105_01\\few_shot\\validation_predictions.csv",
+    "split_manifest": "model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\manifest.json"
+  },
+  "note": "Qwen fine-tune person-disjoint split; hard pair wins and saved seeded tie order; same-year pairs excluded by source pipeline."
+}

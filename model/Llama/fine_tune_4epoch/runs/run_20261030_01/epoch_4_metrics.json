@@ -1,0 +1,19 @@
+{
+  "epoch": 4,
+  "train_loss": 0.08261655127716949,
+  "validation": {
+    "split": "validation",
+    "epoch": 4,
+    "loss": 0.07915831550824033,
+    "pairwise_accuracy": 0.6286836935166994,
+    "macro_f1": 0.5856709089734479,
+    "n_pairs": 509,
+    "invalid_outputs": 0,
+    "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+    "prediction_counts": {
+      "A_BEFORE_B": 406,
+      "B_BEFORE_A": 103
+    }
+  },
+  "elapsed_seconds": 1682.3144105000029
+}

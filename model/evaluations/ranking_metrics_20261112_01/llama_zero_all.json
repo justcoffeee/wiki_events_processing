@@ -1,0 +1,25 @@
+{
+  "expected_persons": 15427,
+  "evaluated_persons": 15417,
+  "excluded_persons": 10,
+  "excluded_incomplete_persons": 1,
+  "excluded_no_pair_persons": 9,
+  "expected_pairs": 796766,
+  "observed_pairs": 796766,
+  "invalid_or_uncertain_pairs": 1,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 54,
+  "evaluated_ranking_pairs": 796712,
+  "pair_coverage": 1.0,
+  "person_coverage": 0.9993517858300383,
+  "kendall_tau_b_mean": 0.03256593583168778,
+  "spearman_rho_mean": 0.042069758326161645,
+  "exact_match_count": 91,
+  "exact_match_persons": 15417,
+  "exact_match": 0.005902575079457742,
+  "sources": {
+    "predictions": "model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\predictions.sqlite3",
+    "metrics": "model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\metrics.json"
+  },
+  "note": "All-source inference; same-year pairs excluded by source pipeline; hard pair wins and saved seeded tie order. Invalid/UNCERTAIN pairs exclude the whole person."
+}

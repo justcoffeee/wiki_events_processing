@@ -1,0 +1,11 @@
+{
+  "config": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\config.json",
+  "config_sha256": "f93ab4cfbdf61e5dc3b864026aab506dadb145097c22b2b5636b25f677c374c1",
+  "split_file": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\person_splits.jsonl",
+  "split_sha256": "3770b540c8bd4c54f304b4ded7914c0eb56e8f1989ed7112b433bc1ee3972b1c",
+  "adapter": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_1\\adapter",
+  "adapter_sha256": "24ea62f2982ce0968ea9b01feb66328b48b2dc74c2c1db322075790caa5e8b05",
+  "evaluation_batch_size": 64,
+  "evaluation_batch_tokens": 16384,
+  "method": "same binary conditional log-likelihood as saved validation/test evaluations"
+}

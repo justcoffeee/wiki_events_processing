@@ -1,0 +1,26 @@
+{
+  "expected_persons": 15427,
+  "evaluated_persons": 15418,
+  "excluded_persons": 9,
+  "excluded_incomplete_persons": 0,
+  "excluded_no_pair_persons": 9,
+  "expected_pairs": 796766,
+  "observed_pairs": 796766,
+  "invalid_or_uncertain_pairs": 0,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 0,
+  "evaluated_ranking_pairs": 796766,
+  "pair_coverage": 1.0,
+  "person_coverage": 0.9994166072470344,
+  "kendall_tau_b_mean": 0.45172355454615176,
+  "spearman_rho_mean": 0.5577995092285563,
+  "exact_match_count": 641,
+  "exact_match_persons": 15418,
+  "exact_match": 0.041574782721494355,
+  "sources": {
+    "predictions": "model\\evaluations\\ranking_metrics_20261112_01\\lstm_all\\epoch_2_predictions.csv",
+    "checkpoint": "model\\LSTM\\runs\\all_data_4epochs_01\\checkpoint_epoch_02.pt",
+    "metrics": "model\\LSTM\\runs\\all_data_4epochs_01\\epoch_02_metrics.json"
+  },
+  "note": "All-source training data only; one orientation per unordered pair recovered by inference; same Qwen all-source seeded tie order on matching events."
+}

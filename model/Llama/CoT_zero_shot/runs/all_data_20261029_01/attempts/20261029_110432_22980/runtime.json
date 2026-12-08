@@ -1,0 +1,11 @@
+{
+  "batch_size": 8,
+  "max_invalid_rate": 0.05,
+  "cuda_cache_clear_every": 8,
+  "cuda_cache_budget_gib": 2.0,
+  "source_hashes": {
+    "inference.py": "46a77dc924e7d0872f095a1fb97034975cc2b8849106255175b44b58a936dae0",
+    "run.py": "d58c3ee9e34c37aa131005ce5867c8ee885db06033a22de4a31c879067757268",
+    "storage.py": "0db076c07f9d45635b4561bb2a6e44b0fa920380b5dfc8f4c5e329abf4ed773c"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "variant": "Qwen CoT zero-shot",
+  "source_predictions": "C:\\Code\\wiki_events_processing\\model\\qwen\\CoT\\runs\\all_data_20261023_01\\predictions.csv",
+  "split_reference": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\split_reference\\person_splits.jsonl",
+  "outputs": {
+    "train": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\cot\\train_metrics.json",
+    "validation": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\cot\\validation_metrics.json",
+    "test": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\cot\\test_metrics.json"
+  },
+  "status": "completed",
+  "errors": 0
+}

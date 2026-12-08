@@ -1,0 +1,25 @@
+2026-11-05 00:15:55 Preparing person-disjoint split; device=cuda
+2026-11-05 00:16:03 Prepared train=553823 validation=117282 test=116074 vocabulary=40000
+2026-11-05 00:16:04 epoch=1/4 train_pairs=7086/1107646 elapsed_s=1.3
+2026-11-05 00:16:08 epoch=1/4 train_pairs=335860/1107646 elapsed_s=4.7
+2026-11-05 00:16:11 epoch=1/4 train_pairs=669296/1107646 elapsed_s=8.1
+2026-11-05 00:16:14 epoch=1/4 train_pairs=995488/1107646 elapsed_s=11.4
+2026-11-05 00:16:27 epoch=1/4 train_loss=0.583109 val_loss=0.589713 val_accuracy=0.675756 val_macro_f1=0.675756 checkpoint=C:\Code\wiki_events_processing\model\evaluations\lstm_qwen_train_test_20261105_01\lstm\checkpoint_epoch_01.pt
+2026-11-05 00:16:27 epoch=2/4 train_pairs=5988/1107646 elapsed_s=0.1
+2026-11-05 00:16:31 epoch=2/4 train_pairs=332900/1107646 elapsed_s=3.3
+2026-11-05 00:16:34 epoch=2/4 train_pairs=658642/1107646 elapsed_s=6.8
+2026-11-05 00:16:38 epoch=2/4 train_pairs=990516/1107646 elapsed_s=10.2
+2026-11-05 00:16:51 epoch=2/4 train_loss=0.552591 val_loss=0.572043 val_accuracy=0.691973 val_macro_f1=0.691962 checkpoint=C:\Code\wiki_events_processing\model\evaluations\lstm_qwen_train_test_20261105_01\lstm\checkpoint_epoch_02.pt
+2026-11-05 00:16:51 epoch=3/4 train_pairs=7060/1107646 elapsed_s=0.1
+2026-11-05 00:16:54 epoch=3/4 train_pairs=331370/1107646 elapsed_s=3.2
+2026-11-05 00:16:57 epoch=3/4 train_pairs=665614/1107646 elapsed_s=6.4
+2026-11-05 00:17:00 epoch=3/4 train_pairs=996990/1107646 elapsed_s=9.6
+2026-11-05 00:17:13 epoch=3/4 train_loss=0.524033 val_loss=0.564311 val_accuracy=0.699758 val_macro_f1=0.699757 checkpoint=C:\Code\wiki_events_processing\model\evaluations\lstm_qwen_train_test_20261105_01\lstm\checkpoint_epoch_03.pt
+2026-11-05 00:17:13 epoch=4/4 train_pairs=6742/1107646 elapsed_s=0.1
+2026-11-05 00:17:16 epoch=4/4 train_pairs=336182/1107646 elapsed_s=3.2
+2026-11-05 00:17:20 epoch=4/4 train_pairs=664920/1107646 elapsed_s=6.2
+2026-11-05 00:17:23 epoch=4/4 train_pairs=987006/1107646 elapsed_s=9.5
+2026-11-05 00:17:36 epoch=4/4 train_loss=0.499169 val_loss=0.564247 val_accuracy=0.701131 val_macro_f1=0.701128 checkpoint=C:\Code\wiki_events_processing\model\evaluations\lstm_qwen_train_test_20261105_01\lstm\checkpoint_epoch_04.pt
+2026-11-05 00:17:47 train accuracy=0.751771 macro_f1=0.751770 n=553823
+2026-11-05 00:17:54 test accuracy=0.695565 macro_f1=0.695565 n=116074
+2026-11-05 00:17:54 Completed 4 epochs; selected epoch=4 by validation loss

@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-10-29T04:14:46.530515+00:00",
+  "command": [
+    "model/Llama/CoT_zero_shot/run.py",
+    "--out",
+    "model/Llama/CoT_zero_shot/runs/pilot_constrained_20261029_03",
+    "--batch-size",
+    "8",
+    "--max-invalid-rate",
+    "0.05",
+    "--stop-after",
+    "64"
+  ],
+  "resume": false
+}

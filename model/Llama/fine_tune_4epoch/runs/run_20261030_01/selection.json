@@ -1,0 +1,5 @@
+{
+  "selected_epoch": 4,
+  "criterion": "validation macro-F1, accuracy, then lower validation loss; test excluded",
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\Llama\\fine_tune_4epoch\\runs\\run_20261030_01\\checkpoint-epoch-4"
+}

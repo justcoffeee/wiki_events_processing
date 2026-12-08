@@ -1,0 +1,25 @@
+{
+  "expected_persons": 100,
+  "evaluated_persons": 100,
+  "excluded_persons": 0,
+  "excluded_incomplete_persons": 0,
+  "excluded_no_pair_persons": 0,
+  "expected_pairs": 12298,
+  "observed_pairs": 12298,
+  "invalid_or_uncertain_pairs": 0,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 0,
+  "evaluated_ranking_pairs": 12298,
+  "pair_coverage": 1.0,
+  "person_coverage": 1.0,
+  "kendall_tau_b_mean": 0.4969119310573933,
+  "spearman_rho_mean": 0.5909820649615228,
+  "exact_match_count": 3,
+  "exact_match_persons": 100,
+  "exact_match": 0.03,
+  "sources": {
+    "rankings": "model\\phobert\\result_epoch_3.csv",
+    "pipeline": "model/phobert/order_events.py"
+  },
+  "note": "100 sampled validation persons. Complete directional pair graph was run by _order(), but individual pair predictions were not saved. Ranking output alone supports tau/rho/exact; it is a different cohort from 20k validation pair metrics."
+}

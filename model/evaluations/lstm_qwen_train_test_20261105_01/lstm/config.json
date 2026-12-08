@@ -1,0 +1,60 @@
+{
+  "model": "PairBiLSTM",
+  "source_model_code": "C:\\Code\\wiki_events_processing\\model\\LSTM\\network.py",
+  "source_model_code_sha256": "913ec49a8baa23a3231a9d20531dd2f566a55297f8fcfc66536aced5e654e0ee",
+  "source_csv": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "split_file": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\person_splits.jsonl",
+  "split_sha256": "3770b540c8bd4c54f304b4ded7914c0eb56e8f1989ed7112b433bc1ee3972b1c",
+  "split_manifest": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\manifest.json",
+  "seed": 42,
+  "epochs": 4,
+  "embedding_dim": 96,
+  "hidden_size": 64,
+  "classifier_dim": 64,
+  "dropout": 0.2,
+  "vocab_size": 40000,
+  "persons_per_batch": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "train_policy": "Both directions for each train pair; vocabulary built on train events only",
+  "selection": "Lowest validation loss; test evaluated once after all epochs",
+  "masking": "Reuse read-only zero_shot/storage.py mask_time: all digits/decimals and Roman centuries",
+  "missing_duplicate_same_year_policy": "Drop invalid rows, exact masked duplicates, all identical masked text shared across people, all ambiguous identical text with conflicting years within a person; Keep events; exclude same-year pairs; tau-b retains year ties",
+  "split_counts": {
+    "train": {
+      "persons": 10798,
+      "persons_with_pairs": 10789,
+      "events": 111897,
+      "pairs": 553823,
+      "labels": {
+        "B_BEFORE_A": 276652,
+        "A_BEFORE_B": 277171
+      },
+      "same_year_pairs_excluded": 52315
+    },
+    "validation": {
+      "persons": 2314,
+      "persons_with_pairs": 2312,
+      "events": 23875,
+      "pairs": 117282,
+      "labels": {
+        "B_BEFORE_A": 58555,
+        "A_BEFORE_B": 58727
+      },
+      "same_year_pairs_excluded": 10901
+    },
+    "test": {
+      "persons": 2315,
+      "persons_with_pairs": 2313,
+      "events": 23676,
+      "pairs": 116074,
+      "labels": {
+        "B_BEFORE_A": 57953,
+        "A_BEFORE_B": 58121
+      },
+      "same_year_pairs_excluded": 10587
+    }
+  }
+}

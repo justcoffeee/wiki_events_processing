@@ -1,0 +1,6 @@
+{
+  "stopped_utc": "2026-10-29T04:15:06.276499+00:00",
+  "processed": 64,
+  "total_pairs": 796766,
+  "reason": "Configured pilot limit; no full-data metrics"
+}

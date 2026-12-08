@@ -1,0 +1,26 @@
+{
+  "expected_persons": 32,
+  "evaluated_persons": 32,
+  "excluded_persons": 0,
+  "excluded_incomplete_persons": 0,
+  "excluded_no_pair_persons": 0,
+  "expected_pairs": 512,
+  "observed_pairs": 512,
+  "invalid_or_uncertain_pairs": 0,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 0,
+  "evaluated_ranking_pairs": 512,
+  "pair_coverage": 1.0,
+  "person_coverage": 1.0,
+  "kendall_tau_b_mean": 0.003428430340377353,
+  "spearman_rho_mean": -0.007098060473988985,
+  "exact_match_count": 1,
+  "exact_match_persons": 32,
+  "exact_match": 0.03125,
+  "sources": {
+    "predictions": "model\\Llama\\fine_tune_4epoch\\runs\\run_20261030_01\\test_predictions_epoch_1.jsonl",
+    "metrics": "model\\Llama\\fine_tune_4epoch\\runs\\run_20261030_01\\test_epoch_1_metrics.json",
+    "split": "model\\Llama\\fine_tune_4epoch\\runs\\run_20261030_01\\data\\person_split.json"
+  },
+  "note": "Llama fine-tune selected complete person graphs; hard pair wins and source event-hash tie order; 512/509 sampled pairs, not same coverage as full-source runs."
+}

@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "max_allowed_first_logit_difference": 0.033203125,
+  "same_labels": true,
+  "probe": "synthetic sentences, no years, no gold labels"
+}

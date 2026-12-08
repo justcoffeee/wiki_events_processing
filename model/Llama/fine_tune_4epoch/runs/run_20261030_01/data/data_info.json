@@ -1,0 +1,59 @@
+{
+  "source": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "source_columns": [
+    "Nhân vật",
+    "Năm",
+    "Sự kiện",
+    "Score"
+  ],
+  "seed": 42,
+  "cleaning_counts": {
+    "source_rows": 160644,
+    "duplicate_person_year_masked_text_rows": 22,
+    "train_persons_with_pairs": 12334,
+    "validation_persons_with_pairs": 1543,
+    "test_persons_with_pairs": 1541
+  },
+  "eligible_pairs_by_split": {
+    "train": 638396,
+    "validation": 79244,
+    "test": 79126
+  },
+  "selected_pairs_by_split": {
+    "train": 4096,
+    "validation": 509,
+    "test": 512
+  },
+  "selected_persons_by_split": {
+    "train": 3564,
+    "validation": 27,
+    "test": 32
+  },
+  "label_counts": {
+    "train": {
+      "A_BEFORE_B": 2035,
+      "B_BEFORE_A": 2061
+    },
+    "validation": {
+      "A_BEFORE_B": 267,
+      "B_BEFORE_A": 242
+    },
+    "test": {
+      "B_BEFORE_A": 254,
+      "A_BEFORE_B": 258
+    }
+  },
+  "sampling": {
+    "train_pairs": 4096,
+    "train_per_person": 8,
+    "eval_pairs": 512,
+    "eval_max_person_pairs": 40,
+    "eval_person_graphs_complete": true
+  },
+  "masking": "all Unicode decimal digits, decimals/dates/ages and Roman centuries -> <mask>",
+  "year_usage": "labels and evaluation only; not included in model input",
+  "same_year_policy": "excluded",
+  "duplicate_policy": "collapse identical (person, year, masked text)",
+  "identical_masked_text_cross_year_policy": "excluded"
+}

@@ -1,0 +1,20 @@
+{
+  "epoch": 1,
+  "split": "validation",
+  "n_pairs": 117282,
+  "loss": 0.5897154170293741,
+  "pairwise_accuracy": 0.6757643969236541,
+  "macro_f1": 0.6757643821911011,
+  "confusion_matrix": [
+    [
+      39615,
+      18940
+    ],
+    [
+      19087,
+      39640
+    ]
+  ],
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\lstm\\checkpoint_epoch_01.pt",
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\ranking_metrics_20261112_01\\lstm_holdout\\epoch_1_validation_predictions.csv"
+}

@@ -1,0 +1,47 @@
+{
+  "verified_utc": "2026-10-23T14:52:47.713376+00:00",
+  "n_pairs": 796766,
+  "n_clear": 25206,
+  "n_uncertain": 140761,
+  "n_absent_labels": 630799,
+  "statuses": {
+    "invalid": 630799,
+    "valid": 165967
+  },
+  "errors": {},
+  "parse_reasons": {
+    "invalid_json": 312386,
+    "invalid_schema": 318372,
+    "invalid_label": 41
+  },
+  "generation_quality_diagnostics": {
+    "valid_objects": 165967,
+    "label_emitted_before_explanation": 149657,
+    "explanation_over_15_whitespace_units": 151715,
+    "multiple_sentence_punctuation_approx": 102086,
+    "explanation_characters_total": 26381962
+  },
+  "recomputed_metrics": {
+    "pairwise_accuracy_clear": 0.4875426485757359,
+    "macro_f1_clear": 0.37327096311194,
+    "coverage_clear": 0.03163538604809944,
+    "pairwise_accuracy_all": 0.015423599902606286,
+    "macro_f1_all": 0.029243956679333005,
+    "pairwise_accuracy_valid_json": 0.07404484023932469,
+    "macro_f1_valid_json": 0.11929875367266193
+  },
+  "n_evaluated_persons": 0,
+  "exact_match_count": 0,
+  "protected_files_checked": 349,
+  "changed_protected_files": [],
+  "added_files_outside_scope": [],
+  "reference_comparison": {
+    "reference_run": "C:\\Code\\wiki_events_processing\\model\\qwen\\zero_shot\\runs\\all_data_20261022_01",
+    "identical_events_and_oriented_pairs": true,
+    "canonical_input_hashes": {
+      "events": "95465354afff84efaecb43db3e7f4dde52c6cf0f4cfc3dc9003d351ea01fe35a",
+      "pairs": "5cdeb40166bc32c737da90150d0c6494475b541b27ba462396d39cb861c6cb9a"
+    }
+  },
+  "passed": true
+}

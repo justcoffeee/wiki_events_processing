@@ -1,0 +1,182 @@
+{
+  "status": "completed",
+  "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "method": "LoRA",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.14668443857044622,
+      "validation": {
+        "split": "validation",
+        "epoch": 1,
+        "loss": 0.09009705769348238,
+        "pairwise_accuracy": 0.47544204322200395,
+        "macro_f1": 0.322237017310253,
+        "n_pairs": 509,
+        "invalid_outputs": 0,
+        "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+        "prediction_counts": {
+          "B_BEFORE_A": 509
+        }
+      },
+      "elapsed_seconds": 424.1747424999994
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08655601379359723,
+      "validation": {
+        "split": "validation",
+        "epoch": 2,
+        "loss": 0.08524374561366023,
+        "pairwise_accuracy": 0.5343811394891945,
+        "macro_f1": 0.412283137724901,
+        "n_pairs": 509,
+        "invalid_outputs": 0,
+        "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+        "prediction_counts": {
+          "A_BEFORE_B": 474,
+          "B_BEFORE_A": 35
+        }
+      },
+      "elapsed_seconds": 843.5770539000005
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.08562249839269498,
+      "validation": {
+        "split": "validation",
+        "epoch": 3,
+        "loss": 0.08764782528189873,
+        "pairwise_accuracy": 0.5265225933202358,
+        "macro_f1": 0.4400746755766132,
+        "n_pairs": 509,
+        "invalid_outputs": 0,
+        "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+        "prediction_counts": {
+          "A_BEFORE_B": 42,
+          "B_BEFORE_A": 467
+        }
+      },
+      "elapsed_seconds": 1264.2222282000002
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.08261655127716949,
+      "validation": {
+        "split": "validation",
+        "epoch": 4,
+        "loss": 0.07915831550824033,
+        "pairwise_accuracy": 0.6286836935166994,
+        "macro_f1": 0.5856709089734479,
+        "n_pairs": 509,
+        "invalid_outputs": 0,
+        "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+        "prediction_counts": {
+          "A_BEFORE_B": 406,
+          "B_BEFORE_A": 103
+        }
+      },
+      "elapsed_seconds": 1682.3144105000029
+    }
+  ],
+  "selected_epoch_by_validation": 4,
+  "test_by_epoch": [
+    {
+      "split": "test",
+      "epoch": 1,
+      "loss": 0.08914963359711692,
+      "pairwise_accuracy": 0.49609375,
+      "macro_f1": 0.33159268929503916,
+      "n_pairs": 512,
+      "invalid_outputs": 0,
+      "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+      "prediction_counts": {
+        "B_BEFORE_A": 512
+      },
+      "kendall_tau_b_mean": 0.0034284303403773466,
+      "kendall_tau_persons": 32,
+      "exact_match": 0.03125,
+      "exact_match_count": 1,
+      "exact_match_persons": 32
+    },
+    {
+      "split": "test",
+      "epoch": 2,
+      "loss": 0.08557853249658365,
+      "pairwise_accuracy": 0.521484375,
+      "macro_f1": 0.4119163818605458,
+      "n_pairs": 512,
+      "invalid_outputs": 0,
+      "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+      "prediction_counts": {
+        "A_BEFORE_B": 475,
+        "B_BEFORE_A": 37
+      },
+      "kendall_tau_b_mean": 0.09276659594900585,
+      "kendall_tau_persons": 32,
+      "exact_match": 0.03125,
+      "exact_match_count": 1,
+      "exact_match_persons": 32
+    },
+    {
+      "split": "test",
+      "epoch": 3,
+      "loss": 0.08786569624498952,
+      "pairwise_accuracy": 0.537109375,
+      "macro_f1": 0.4445558286757941,
+      "n_pairs": 512,
+      "invalid_outputs": 0,
+      "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+      "prediction_counts": {
+        "B_BEFORE_A": 467,
+        "A_BEFORE_B": 45
+      },
+      "kendall_tau_b_mean": 0.09707568523472182,
+      "kendall_tau_persons": 32,
+      "exact_match": 0.03125,
+      "exact_match_count": 1,
+      "exact_match_persons": 32
+    },
+    {
+      "split": "test",
+      "epoch": 4,
+      "loss": 0.0887540865369374,
+      "pairwise_accuracy": 0.544921875,
+      "macro_f1": 0.4892779012171262,
+      "n_pairs": 512,
+      "invalid_outputs": 0,
+      "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+      "prediction_counts": {
+        "A_BEFORE_B": 423,
+        "B_BEFORE_A": 89
+      },
+      "kendall_tau_b_mean": 0.15121481247690644,
+      "kendall_tau_persons": 32,
+      "exact_match": 0.03125,
+      "exact_match_count": 1,
+      "exact_match_persons": 32
+    }
+  ],
+  "selected_test": {
+    "split": "test",
+    "epoch": 4,
+    "loss": 0.0887540865369374,
+    "pairwise_accuracy": 0.544921875,
+    "macro_f1": 0.4892779012171262,
+    "n_pairs": 512,
+    "invalid_outputs": 0,
+    "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+    "prediction_counts": {
+      "A_BEFORE_B": 423,
+      "B_BEFORE_A": 89
+    },
+    "kendall_tau_b_mean": 0.15121481247690644,
+    "kendall_tau_persons": 32,
+    "exact_match": 0.03125,
+    "exact_match_count": 1,
+    "exact_match_persons": 32
+  },
+  "elapsed_seconds": 1747.4970329000025,
+  "completed_utc": "2026-10-29T19:42:32.626309+00:00",
+  "data_info": "C:\\Code\\wiki_events_processing\\model\\Llama\\fine_tune_4epoch\\runs\\run_20261030_01\\data\\data_info.json"
+}

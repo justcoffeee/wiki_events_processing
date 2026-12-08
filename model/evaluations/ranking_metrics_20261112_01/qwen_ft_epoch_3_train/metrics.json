@@ -1,0 +1,25 @@
+{
+  "epoch": 3,
+  "split": "train",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_pairs": 553823,
+  "pairwise_accuracy": 0.8558004994375459,
+  "macro_f1": 0.8557819084339585,
+  "confusion_matrix": [
+    [
+      240125,
+      36527
+    ],
+    [
+      43334,
+      233837
+    ]
+  ],
+  "invalid_predictions": 0,
+  "uncertain": 0,
+  "parse_invalid": 0,
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_3\\adapter",
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\ranking_metrics_20261112_01\\qwen_ft_epoch_3_train\\predictions.csv",
+  "split_manifest": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\manifest.json",
+  "complete": true
+}

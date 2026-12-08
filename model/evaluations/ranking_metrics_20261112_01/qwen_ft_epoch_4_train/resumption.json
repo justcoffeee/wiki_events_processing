@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-11-12T14:17:17.357924+00:00",
+  "last_progress_processed": 290048,
+  "sqlite_rows_before_resume": 290368,
+  "reason": "Prior process no longer present; no failure.json or completion.json; cause not established",
+  "action": "Resumed inference only from the saved SQLite pair IDs; same epoch-4 adapter and frozen split"
+}

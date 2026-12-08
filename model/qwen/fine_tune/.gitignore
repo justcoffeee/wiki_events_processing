@@ -1,0 +1,8 @@
+runs/**/vendor/
+runs/**/cache/
+runs/**/tokens/
+runs/**/data/
+runs/**/checkpoints/
+runs/**/tokenizer/
+runs/**/tests/
+runs/**/__pycache__/

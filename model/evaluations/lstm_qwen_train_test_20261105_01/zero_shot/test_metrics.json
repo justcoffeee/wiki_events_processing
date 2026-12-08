@@ -1,0 +1,36 @@
+{
+  "variant": "zero_shot",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "split": "test",
+  "scope": "person-disjoint partition of saved all-source inference",
+  "n_pairs": 116074,
+  "pairwise_accuracy": 0.49263400933887,
+  "macro_f1": 0.34077919800154655,
+  "correct": 57182,
+  "confusion_matrix": [
+    [
+      56552,
+      658
+    ],
+    [
+      56774,
+      630
+    ]
+  ],
+  "invalid_by_gold": [
+    743,
+    717
+  ],
+  "excluded_source_pairs": 9587,
+  "excluded_same_year_pairs": 10587,
+  "uncertain": 1460,
+  "parse_invalid": 0,
+  "missing": 0,
+  "ranking_evaluated_persons": 1639,
+  "kendall_tau_b_mean": 0.03133923197046013,
+  "exact_match_count": 16,
+  "exact_match": 0.009762050030506406,
+  "invalid_policy": "Invalid/UNCERTAIN count wrong in accuracy and as false negatives in macro-F1; ranking only persons with every pair valid",
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\qwen\\zero_shot\\runs\\all_data_20261022_01\\model_provenance.json",
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\zero_shot\\test_predictions.csv"
+}

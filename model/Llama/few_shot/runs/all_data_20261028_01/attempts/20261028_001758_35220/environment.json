@@ -1,0 +1,18 @@
+{
+  "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "free_disk_gib": 252.90752029418945,
+  "cuda": true,
+  "packages": {
+    "torch": "2.15.0.dev20260907+cu126",
+    "transformers": "5.19.0",
+    "tokenizers": "0.23.2",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "free_vram_gib": 6.939453125,
+  "total_vram_gib": 7.99560546875,
+  "cuda_version": "12.6",
+  "cudnn_version": 91002
+}

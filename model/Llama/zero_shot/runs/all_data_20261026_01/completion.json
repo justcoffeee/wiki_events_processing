@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "completed_utc": "2026-10-26T03:39:57.138048+00:00",
+  "n_pairs": 796766,
+  "all_pairs_processed": true,
+  "source_unchanged": true,
+  "metric_scope": "all-source-data inference; NOT independent holdout",
+  "predictions_csv_sha256": "49b2f422988ad82d2c91d059fea76beca087c376808640ddb84e17df1c3eedc4"
+}

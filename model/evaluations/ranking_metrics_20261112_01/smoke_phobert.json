@@ -1,0 +1,25 @@
+{
+  "expected_persons": 12,
+  "evaluated_persons": 12,
+  "excluded_persons": 0,
+  "excluded_incomplete_persons": 0,
+  "excluded_no_pair_persons": 0,
+  "expected_pairs": 157,
+  "observed_pairs": 157,
+  "invalid_or_uncertain_pairs": 0,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 0,
+  "evaluated_ranking_pairs": 157,
+  "pair_coverage": 1.0,
+  "person_coverage": 1.0,
+  "kendall_tau_b_mean": 0.5277777777777778,
+  "spearman_rho_mean": 0.625,
+  "exact_match_count": 1,
+  "exact_match_persons": 12,
+  "exact_match": 0.08333333333333333,
+  "sources": {
+    "predictions": "model\\phobert\\runs\\smoke_phobert_reference_v2\\predictions.jsonl",
+    "dataset": "model\\experiments\\runs\\smoke_dataset\\manifest.json"
+  },
+  "note": "Smoke test only: 12 persons, 157 pairs. Hard pair wins, event-id tie break; invalid/UNCERTAIN excludes entire person."
+}

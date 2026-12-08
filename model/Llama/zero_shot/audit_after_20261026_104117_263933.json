@@ -1,0 +1,23 @@
+{
+  "verified_utc": "2026-10-26T03:41:17.263909+00:00",
+  "n_pairs": 796766,
+  "n_clear": 796765,
+  "n_uncertain": 1,
+  "statuses": {
+    "valid_constrained_label": 796766
+  },
+  "errors": {},
+  "recomputed_metrics": {
+    "pairwise_accuracy_clear": 0.49939442621099067,
+    "pairwise_accuracy_all": 0.4993937994342128,
+    "macro_f1_clear": 0.3331954664001574,
+    "macro_f1_all": 0.33319518759378847,
+    "coverage_clear": 0.9999987449263649
+  },
+  "n_evaluated_persons": 15418,
+  "exact_match_count": 91,
+  "protected_files_checked": 1295,
+  "changed_protected_files": [],
+  "added_files_outside_scope": [],
+  "passed": true
+}

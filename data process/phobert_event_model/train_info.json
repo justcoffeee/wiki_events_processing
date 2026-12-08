@@ -1,0 +1,6 @@
+{
+  "n": 4000,
+  "pos_rate": 0.4205,
+  "base": "vinai/phobert-base",
+  "max_len": 256
+}

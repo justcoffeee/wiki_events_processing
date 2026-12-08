@@ -1,0 +1,12 @@
+# Install in a separate environment; do not change the environment of legacy runs.
+torch>=2.6
+transformers>=5.19,<6
+datasets>=5.1,<6
+numpy>=2
+pandas>=2
+scikit-learn>=1.5
+scipy>=1.14
+accelerate>=1
+# Optional for LoRA/QLoRA (check compatible CUDA/OS/Python wheels first):
+peft>=0.18
+bitsandbytes>=0.48

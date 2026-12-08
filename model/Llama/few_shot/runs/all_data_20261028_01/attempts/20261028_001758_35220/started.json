@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-10-27T17:17:58.550856+00:00",
+  "command": [
+    "model/Llama/few_shot/run.py",
+    "--out",
+    "model/Llama/few_shot/runs/all_data_20261028_01",
+    "--batch-size",
+    "16",
+    "--max-input-tokens",
+    "2048",
+    "--max-new-tokens",
+    "12",
+    "--cuda-cache-budget-gib",
+    "4"
+  ],
+  "resume": false
+}

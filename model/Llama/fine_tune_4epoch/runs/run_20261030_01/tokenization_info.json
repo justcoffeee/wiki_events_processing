@@ -1,0 +1,9 @@
+{
+  "event_truncations_by_split": {
+    "train": 1150,
+    "validation": 131,
+    "test": 162
+  },
+  "max_event_tokens": 128,
+  "max_sequence_tokens": 384
+}

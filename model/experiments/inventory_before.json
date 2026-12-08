@@ -1,0 +1,456 @@
+{
+  "created_utc": "2026-10-22T08:36:34.788662+00:00",
+  "git_status": " D data_downloading.py\n D data_extracting.py\n D data_filtering.py\n D data_merging.py\n D data_processing.py\n?? \"data process/\"\n?? model/\n",
+  "files": [
+    {
+      "path": "data process\\all_scored.csv",
+      "bytes": 83329104,
+      "sha256": "69ada27a41ed8bfb842d3e89e4137286c7e15c607c2a619496ab1e4360e8c002"
+    },
+    {
+      "path": "data process\\Bao_cao_quy_trinh_xu_ly_du_lieu_Wiki_Events.pdf",
+      "bytes": 265930,
+      "sha256": "f0ca6e4b6b7c143650dde1567abd7bb45382c86fa7c0bca99b9d89a6f4b70be4"
+    },
+    {
+      "path": "data process\\data.csv",
+      "bytes": 30202567,
+      "sha256": "8e6dac4b98e6c774526d8e74ddbe057a2e83ac243d8f63e2744fa092402d987d"
+    },
+    {
+      "path": "data process\\data_ai.csv",
+      "bytes": 36270666,
+      "sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e"
+    },
+    {
+      "path": "data process\\data_downloading.py",
+      "bytes": 10417,
+      "sha256": "1089c5817c5da87d784a4207a8576a905225f0fd9447d9b5f2d72d5ceeabf042"
+    },
+    {
+      "path": "data process\\data_extracting.py",
+      "bytes": 7316,
+      "sha256": "82538c375e22c837225cba5e71325e2cbaebfb10f755847e6e0d13449e959183"
+    },
+    {
+      "path": "data process\\data_filtering.py",
+      "bytes": 32934,
+      "sha256": "691d1d95ace50939d5d77d00eeb13c5412b304ef4a3d6305dd350c320318a9c2"
+    },
+    {
+      "path": "data process\\data_filtering_ai.py",
+      "bytes": 17755,
+      "sha256": "fb5fe21d45106e147bd5f1b8ad46d3e0aefdad7d96ffcabb6274324cc9ade1f0"
+    },
+    {
+      "path": "data process\\data_merging.py",
+      "bytes": 2704,
+      "sha256": "f3625dc1016503496dbdeab51395f34497eae5cee359fde29b22a62683299ed8"
+    },
+    {
+      "path": "data process\\data_processing.py",
+      "bytes": 1537,
+      "sha256": "5f90f3cc1b04d43ca905ea256c0ac49507b70a7dfe9738437d200ec85aaa1ac1"
+    },
+    {
+      "path": "data process\\result.csv",
+      "bytes": 105575291,
+      "sha256": "303087a895ec3cb4f4f1a6cbd74810589f2798f941be6d6ba597e6f7c1429dbf"
+    },
+    {
+      "path": "data process\\train_pool.csv",
+      "bytes": 925116,
+      "sha256": "43a37b588df23ef4b80d9fa395f8d9a76b3cb2fbb7a286e271de1fc5cca91f77"
+    },
+    {
+      "path": "data process\\wikidata_cache.json",
+      "bytes": 1628765,
+      "sha256": "9af67263c9799cc914c1df7884f2dfb6710b70e8a38dffb0345977dfb38805df"
+    },
+    {
+      "path": "data process\\wiki_people_urls.csv",
+      "bytes": 3115267,
+      "sha256": "6849fb651b99bfe98eda17c6a423c52a9844e41a08f0995caf942acf722b5975"
+    },
+    {
+      "path": "data process\\wiki_people_urls.txt",
+      "bytes": 2818028,
+      "sha256": "091d4ab8dc592f7534d1392f2da971fe964119490444df918238dc5d6d09d960"
+    },
+    {
+      "path": "model\\Bao_cao_huan_luyen_model_sap_xep_su_kien.pdf",
+      "bytes": 238391,
+      "sha256": "e9d59047aa8ad0dc5d4fd5af38cda228c6dacf3995d16f1a1ecf900ac79419ea"
+    },
+    {
+      "path": "model\\metrics_4epochs.json",
+      "bytes": 608,
+      "sha256": "02ec4037d105c60e7ca30b6c59d9b607190c73c550a48fb624144099b5409397"
+    },
+    {
+      "path": "model\\order_events.py",
+      "bytes": 13476,
+      "sha256": "c53ba76eb179349ceb582244b495ee105c8e52630b77634de2a97170f8e8db02"
+    },
+    {
+      "path": "model\\pairs_train.csv",
+      "bytes": 74508622,
+      "sha256": "2f0eba76b73fb6825d2d4f2de8f0b871b646a4b384132ad629b8bad2538f3e53"
+    },
+    {
+      "path": "model\\pairs_val.csv",
+      "bytes": 7394941,
+      "sha256": "8a22f9a788ae7366502559e5c4278e6e17d3dcc3b72051a25d44f788973b1fc5"
+    },
+    {
+      "path": "model\\README.md",
+      "bytes": 749,
+      "sha256": "0386188d0e53a6728679c6e806145c13e62ca676c63bdf5ddb0ca2b53428fad7"
+    },
+    {
+      "path": "model\\report_epochs.py",
+      "bytes": 1801,
+      "sha256": "647ca2c13fa59edfd66709d99835bc888064bd2898a860ffd42b72a9e57dce0e"
+    },
+    {
+      "path": "model\\result_epoch_1.csv",
+      "bytes": 240175,
+      "sha256": "0e17d75dd5c00f1f8b199d428bf6a0475703c7b75016a7831aceb877b15a704f"
+    },
+    {
+      "path": "model\\result_epoch_2.csv",
+      "bytes": 240181,
+      "sha256": "16aa193a51d1c8b7c259efa6b56a06b45095de2d5c68886908c4a5c7bac9865d"
+    },
+    {
+      "path": "model\\result_epoch_3.csv",
+      "bytes": 240181,
+      "sha256": "e8ed6e625693c9d1be0b9995ca53b58646247a6efd0a1100671cb2e0189e69ff"
+    },
+    {
+      "path": "model\\result_epoch_4.csv",
+      "bytes": 240180,
+      "sha256": "e3b717966453d5e154938e1410b5668461070339b58c7a7b27cc7c4b3ff85d25"
+    },
+    {
+      "path": "model\\training_curves.png",
+      "bytes": 27983,
+      "sha256": "a2ceca9e72a2fd97a47f7af089e062e382ead19c04527b941f4069a17d52160b"
+    },
+    {
+      "path": "model\\val_persons.txt",
+      "bytes": 56768,
+      "sha256": "0f68ead19db9956b12841beff37faa767e6052fcae5dcbeed4dffdee6c3c05cd"
+    },
+    {
+      "path": "model\\order_model\\added_tokens.json",
+      "bytes": 25,
+      "sha256": "6887f87ac991379ea91aedb4dd5e1af4f6ee38693ec0ca1c2b6209559ce283d8"
+    },
+    {
+      "path": "model\\order_model\\bpe.codes",
+      "bytes": 1135173,
+      "sha256": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8"
+    },
+    {
+      "path": "model\\order_model\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "model\\order_model\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "d1540a3510b36821bf97154d461194582d853b7e9747d2fc234af29f54e75fc1"
+    },
+    {
+      "path": "model\\order_model\\tokenizer_config.json",
+      "bytes": 1261,
+      "sha256": "e16b59f51a947719a68bdb13ac0e41cde2d18bdd19578359cf1f72b5e74f50d2"
+    },
+    {
+      "path": "model\\order_model\\vocab.txt",
+      "bytes": 895321,
+      "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    },
+    {
+      "path": "model\\__pycache__\\order_events.cpython-314.pyc",
+      "bytes": 23954,
+      "sha256": "370f8f8bc17e9bc62caf119d0dd28e71dacb522cc088243b557ee0339a7c6209"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "251fc917bf0df56921c755170247d395d15e208571f54ba3ea053de8bb617972"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\optimizer.pt",
+      "bytes": 1080169867,
+      "sha256": "b580aba87ec76a301d8674943a3eb92869e2406e87d0eaf487d0b51a863023ef"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\rng_state.pth",
+      "bytes": 14645,
+      "sha256": "5832dc214841a819850a00ebca763d13c81d2662fd2fb25b8b4609619062e058"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\scaler.pt",
+      "bytes": 1383,
+      "sha256": "3e1915942936cb236f7197d984edba80d0d2a889f7e25d2851169b48572bd4d8"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\scheduler.pt",
+      "bytes": 1465,
+      "sha256": "612a701c3c9a8d852864229f853b42a77b7a64feeb1c1cf91dcfbe202260eca7"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\trainer_state.json",
+      "bytes": 23420,
+      "sha256": "97b4529e241e0687cbe3f887c3c5f9ad62771719c6239ba63e2e4e5cde0b2396"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-12500\\training_args.bin",
+      "bytes": 5265,
+      "sha256": "bcad68dd96bdb53c80c4f8ad7ed80162c10c0217b89d700419c0deab6e7430c5"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "4b986f765062d22dadc0f73d137c240f5c4f164f7950a7d57d264ed20c6a271b"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\optimizer.pt",
+      "bytes": 1080169867,
+      "sha256": "831d016582ad0adb7625e4fed0b06ebc99f03314dd5969de901b49bd1b109a7c"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\rng_state.pth",
+      "bytes": 14645,
+      "sha256": "e4012229794923d2adfff0a861e90209e37bcebb1745c1460d60de1164195ce8"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\scaler.pt",
+      "bytes": 1383,
+      "sha256": "a935da34176dafb38aeb659ce2d174c220b92893105042a62d5eb9b94ac5ccb9"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\scheduler.pt",
+      "bytes": 1465,
+      "sha256": "4b321957ea2e0951f30db66f361a23a85eb84d599cdc1448b555a52d64f68c49"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\trainer_state.json",
+      "bytes": 34640,
+      "sha256": "7f59a919597e273329a9f0717d9b3d0786d4a52d36c9a7f89f6cea46c33734be"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-18750\\training_args.bin",
+      "bytes": 5265,
+      "sha256": "bcad68dd96bdb53c80c4f8ad7ed80162c10c0217b89d700419c0deab6e7430c5"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "a45ee7d076a94e6fe5b071c80c30d1756135e19f84579e320f63edfcd0526070"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\optimizer.pt",
+      "bytes": 1080169867,
+      "sha256": "1482bfec35fc49a96db737e7db76753e2167431bb0cc9faf51d4230f6b55a34c"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\rng_state.pth",
+      "bytes": 14645,
+      "sha256": "ac0f6bfd0b36139e4fd2a5e48cc81aa9a64b84bfb5988769a6708fd5c0271fba"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\scaler.pt",
+      "bytes": 1383,
+      "sha256": "cd4981d9848ffbadc32e27754ea23d5f3d2c4bb6ab1d5b8bbac004ecee5b30fb"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\scheduler.pt",
+      "bytes": 1465,
+      "sha256": "98a1752c053a9ddd4bf15c34e32048ab87913b3112ddbbeb889f73435799fddc"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\trainer_state.json",
+      "bytes": 46085,
+      "sha256": "2bc1312c933e5e04a1a038df569688e642915a80163c57c557883b1a6dd96808"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-25000\\training_args.bin",
+      "bytes": 5265,
+      "sha256": "bcad68dd96bdb53c80c4f8ad7ed80162c10c0217b89d700419c0deab6e7430c5"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "d1540a3510b36821bf97154d461194582d853b7e9747d2fc234af29f54e75fc1"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\optimizer.pt",
+      "bytes": 1080169867,
+      "sha256": "bddc18110792d624bf9061c34954d9448d61c8fef1632df8ae3d69df86ee39fc"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\rng_state.pth",
+      "bytes": 14645,
+      "sha256": "125b65e33c33ae8224d5d883f02ae6a388a91529b4a1ccae4bccd0347a755cc6"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\scaler.pt",
+      "bytes": 1383,
+      "sha256": "1985776f3a232e0cb6caf4a5d6324eacad4b5682012431d04e1e97c2a43e8688"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\scheduler.pt",
+      "bytes": 1465,
+      "sha256": "bdab62c50d4b64d5d7e6b4dfe574b73c872315d880f69dbf5a8f38578ef774be"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\trainer_state.json",
+      "bytes": 11879,
+      "sha256": "8066ad1a07b4aac4b6b0cd1e77f1b8f7856c9333a9fc0c8c29fad486d335dfef"
+    },
+    {
+      "path": "model\\order_model\\checkpoint-6250\\training_args.bin",
+      "bytes": 5265,
+      "sha256": "bcad68dd96bdb53c80c4f8ad7ed80162c10c0217b89d700419c0deab6e7430c5"
+    },
+    {
+      "path": "data process\\phobert_event_model\\added_tokens.json",
+      "bytes": 25,
+      "sha256": "6887f87ac991379ea91aedb4dd5e1af4f6ee38693ec0ca1c2b6209559ce283d8"
+    },
+    {
+      "path": "data process\\phobert_event_model\\bpe.codes",
+      "bytes": 1135173,
+      "sha256": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8"
+    },
+    {
+      "path": "data process\\phobert_event_model\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "data process\\phobert_event_model\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "fc6fb155c260c5c50b2660f94b548c31232f8cfc0ddcbbfe24a4ea19ce287fbd"
+    },
+    {
+      "path": "data process\\phobert_event_model\\tokenizer_config.json",
+      "bytes": 1261,
+      "sha256": "e16b59f51a947719a68bdb13ac0e41cde2d18bdd19578359cf1f72b5e74f50d2"
+    },
+    {
+      "path": "data process\\phobert_event_model\\train_info.json",
+      "bytes": 92,
+      "sha256": "cd591c396f5666c5cef2425e9241630f36f8720e37348b6835839d6e81cc4601"
+    },
+    {
+      "path": "data process\\phobert_event_model\\vocab.txt",
+      "bytes": 895321,
+      "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "135e33525832d4101c763b6463d05c969217d3b4b2bd2ff4518d6926958490a9"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\optimizer.pt",
+      "bytes": 1080169867,
+      "sha256": "b9fae8129bebffe0744a3aadec6679fc8954e7d6f1c885a6e67cb20f80f79940"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\rng_state.pth",
+      "bytes": 14645,
+      "sha256": "7e68df0681b4d573c006ca9a7270e3f0fa8441cb801aa7b617fe20438e90d9f3"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\scaler.pt",
+      "bytes": 1383,
+      "sha256": "3219b15e62f670e9ae883eae3ddaf1c803f66c85739bde0b46776cd8633f1792"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\scheduler.pt",
+      "bytes": 1465,
+      "sha256": "be8b2d1437697cf0ef7eccbc46322b244f302171cdfd0c6c012cd2b6d8a50f8b"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\trainer_state.json",
+      "bytes": 2161,
+      "sha256": "1986eeefc9204a045a83529a78ce55e67ff634994fb9be7a0fe2823f0784bdb8"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-226\\training_args.bin",
+      "bytes": 5201,
+      "sha256": "33c5fcc87c459b4848a43bac817dba63329219bb45c3e6732eaea1be7c695d79"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\config.json",
+      "bytes": 847,
+      "sha256": "0a6e2b783d98d66c1e6bad713d07f71a1b779da0222200fe12f305a640206708"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\model.safetensors",
+      "bytes": 540023384,
+      "sha256": "fc6fb155c260c5c50b2660f94b548c31232f8cfc0ddcbbfe24a4ea19ce287fbd"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\optimizer.pt",
+      "bytes": 1080169867,
+      "sha256": "40ed62c75eda90229d4b93958210c990977c9118456978c9695b506a6f712172"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\rng_state.pth",
+      "bytes": 14645,
+      "sha256": "16ae0f3874c43618142d04c9a2d003effc7311417f0a09c90ee16167c4d94441"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\scaler.pt",
+      "bytes": 1383,
+      "sha256": "169af6ad885cf2839cbef5943b699923bc70e95a409d54f5daed19d9b3b224f6"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\scheduler.pt",
+      "bytes": 1465,
+      "sha256": "a114b2135e8f03ff57d7475540d4beb08c4ed35f5a2b7e9a3b81faaa3d3f0678"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\trainer_state.json",
+      "bytes": 2820,
+      "sha256": "3187408d11bbc49060c1f866377acbb009d84c74a3232de49a99e2a05c4e0dbb"
+    },
+    {
+      "path": "data process\\phobert_event_model\\checkpoint-339\\training_args.bin",
+      "bytes": 5201,
+      "sha256": "33c5fcc87c459b4848a43bac817dba63329219bb45c3e6732eaea1be7c695d79"
+    }
+  ]
+}

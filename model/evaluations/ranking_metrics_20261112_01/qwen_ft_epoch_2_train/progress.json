@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-12T10:09:21.018782+00:00",
+  "epoch": 2,
+  "split": "train",
+  "processed": 553823,
+  "expected": 553823,
+  "elapsed_seconds": 9038.109098200017,
+  "rate_pairs_per_second": 61.27642341806833,
+  "errors": 0,
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_2\\adapter"
+}

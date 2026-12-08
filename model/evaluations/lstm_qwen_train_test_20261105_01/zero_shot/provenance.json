@@ -1,0 +1,11 @@
+{
+  "variant": "zero_shot",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "source_predictions": "C:\\Code\\wiki_events_processing\\model\\qwen\\zero_shot\\runs\\all_data_20261022_01\\predictions.csv",
+  "source_predictions_sha256": "d7837d3885222f980f16d48ba58896e3bac683fcef424e698a3e219eed3e95e0",
+  "split_file": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\person_splits.jsonl",
+  "split_file_sha256": "3770b540c8bd4c54f304b4ded7914c0eb56e8f1989ed7112b433bc1ee3972b1c",
+  "target_manifest": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\manifest.json",
+  "target_dataset": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\dataset.sqlite3",
+  "pair_policy": "Only exact source-row pair matches; flip prediction on reversed orientation"
+}

@@ -1,0 +1,8 @@
+{
+  "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "model_path": "C:\\Code\\wiki_events_processing\\model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\model",
+  "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "loading": "existing local snapshot, read-only; local_files_only=True",
+  "weights_sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933",
+  "dtype": "bfloat16"
+}

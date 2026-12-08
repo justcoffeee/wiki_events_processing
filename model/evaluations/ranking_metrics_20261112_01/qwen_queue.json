@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "jobs": 9,
+  "note": "Last job resumed directly from SQLite after queue process stopped; all nine jobs verified by finalize_qwen.py."
+}

@@ -1,0 +1,5 @@
+{
+  "batch_size": 64,
+  "cuda_cache_clear_every": 8,
+  "cuda_cache_budget_gib": 2.5
+}

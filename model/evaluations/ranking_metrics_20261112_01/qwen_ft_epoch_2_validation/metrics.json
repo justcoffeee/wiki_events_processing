@@ -1,0 +1,25 @@
+{
+  "epoch": 2,
+  "split": "validation",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_pairs": 117282,
+  "pairwise_accuracy": 0.7421172899507171,
+  "macro_f1": 0.7421031312665121,
+  "confusion_matrix": [
+    [
+      43084,
+      15471
+    ],
+    [
+      14774,
+      43953
+    ]
+  ],
+  "invalid_predictions": 0,
+  "uncertain": 0,
+  "parse_invalid": 0,
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_2\\adapter",
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\ranking_metrics_20261112_01\\qwen_ft_epoch_2_validation\\predictions.csv",
+  "split_manifest": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\data\\manifest.json",
+  "complete": true
+}

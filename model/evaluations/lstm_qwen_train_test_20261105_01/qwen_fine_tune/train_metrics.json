@@ -1,0 +1,38 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "variant": "fine_tune_lora",
+  "split": "train",
+  "scope": "train partition seen by adapter during fitting",
+  "processed": 553823,
+  "n_pairs": 553823,
+  "expected_pairs": 553823,
+  "pairwise_accuracy": 0.7733680255244004,
+  "macro_f1": 0.7731251897016327,
+  "confusion_matrix": [
+    [
+      223214,
+      53438
+    ],
+    [
+      72076,
+      205095
+    ]
+  ],
+  "invalid_predictions": 0,
+  "uncertain": 0,
+  "parse_invalid": 0,
+  "coverage": 1.0,
+  "excluded_same_year_pairs": 52315,
+  "excluded_rows": {
+    "source_rows": 160644,
+    "duplicate_person_year_masked_text": 22,
+    "identical_masked_text_across_people": 1160,
+    "conflicting_year_for_identical_masked_text": 14
+  },
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_1\\adapter",
+  "predictions": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\qwen_fine_tune\\train_predictions.csv",
+  "ranking_evaluated_persons": 10789,
+  "kendall_tau_b_mean": 0.5482009160906104,
+  "exact_match_count": 671,
+  "exact_match": 0.0621929743257021
+}

@@ -1,0 +1,29 @@
+{
+  "paused_utc": "2026-10-25T22:19:51.257345+00:00",
+  "reason": "user_requested_pause_after_current_committed_batch",
+  "inference_only": true,
+  "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "model_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "total_pairs": 796766,
+  "committed_pairs": 46464,
+  "remaining_pairs": 750302,
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "parse_status_counts": {
+    "valid_constrained_label": 46464
+  },
+  "prediction_label_counts": {
+    "B_BEFORE_A": 46464
+  },
+  "invalid_schema_outputs": 0,
+  "invalid_schema_rate": 0.0,
+  "invalid_examples": [],
+  "inference_errors": 0,
+  "sqlite_checkpoint": "C:\\Code\\wiki_events_processing\\model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\predictions.sqlite3",
+  "model_snapshot": "C:\\Code\\wiki_events_processing\\model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\model",
+  "progress_snapshot": "C:\\Code\\wiki_events_processing\\model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\pause_original_progress.json",
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "resume_command": "python -B -X utf8 model/Llama/zero_shot/run.py --resume model/Llama/zero_shot/runs/all_data_20261026_01",
+  "resume_requires_user_confirmation": true,
+  "note": "The runner stores every completed batch as a committed SQLite transaction; the 2.2 GB frozen model snapshot is already local. A ValueError in the attempt log was deliberately triggered at the next batch boundary to obey pause."
+}

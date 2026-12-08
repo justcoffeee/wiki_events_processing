@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-10-29T04:16:10.937484+00:00",
+  "command": [
+    "model/Llama/CoT_zero_shot/run.py",
+    "--out",
+    "model/Llama/CoT_zero_shot/runs/all_data_20261029_04",
+    "--batch-size",
+    "32",
+    "--max-invalid-rate",
+    "0.05"
+  ],
+  "resume": false
+}

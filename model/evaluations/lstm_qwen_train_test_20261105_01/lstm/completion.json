@@ -1,0 +1,7 @@
+{
+  "epochs": 4,
+  "selected_epoch": 4,
+  "checkpoint": "C:\\Code\\wiki_events_processing\\model\\evaluations\\lstm_qwen_train_test_20261105_01\\lstm\\checkpoint_epoch_04.pt",
+  "selection": "validation loss",
+  "total_seconds": 110.54596409999067
+}

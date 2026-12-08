@@ -1,0 +1,30 @@
+{
+  "status": "paused_invalid_format_rate",
+  "updated_utc": "2026-10-29T04:05:11.247476+00:00",
+  "processed": 8,
+  "uncertain": 0,
+  "model_uncertain": 0,
+  "invalid": 8,
+  "first_parse_invalid": 8,
+  "retried": 8,
+  "context_overflows": 0,
+  "errors": 8,
+  "total_pairs": 796766,
+  "fraction": 1.0040589081361404e-05,
+  "elapsed_attempt_seconds": 38.65054069999951,
+  "pairs_per_second": 0.20698287411022173,
+  "eta_seconds": 3849390.938381276,
+  "batch_size": 8,
+  "last_batch_max_input_tokens": 487,
+  "cuda_allocated_gib": 2.0509538650512695,
+  "cuda_reserved_gib": 2.138671875,
+  "cuda_peak_allocated_gib": 2.322291374206543,
+  "cuda_cache_clear_every": 8,
+  "cuda_cache_budget_gib": 2.0,
+  "timing_totals": {
+    "query_seconds": 0.0004039999994347454,
+    "inference_seconds": 2.5828238000003694,
+    "commit_seconds": 0.007364699999925506,
+    "cache_clear_seconds": 0.003229300000384683
+  }
+}

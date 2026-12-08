@@ -1,0 +1,39 @@
+{
+  "epoch": 4,
+  "optimization_loss": 0.5266528373576843,
+  "train": {
+    "n_pairs": 553823,
+    "loss": 0.4991692545497388,
+    "pairwise_accuracy": 0.7517708726434258,
+    "macro_f1": 0.7517701906230958,
+    "confusion_matrix": [
+      [
+        207715,
+        68937
+      ],
+      [
+        68538,
+        208633
+      ]
+    ]
+  },
+  "validation": {
+    "n_pairs": 117282,
+    "loss": 0.5642469318991166,
+    "pairwise_accuracy": 0.7011306082774851,
+    "macro_f1": 0.7011283554199441,
+    "confusion_matrix": [
+      [
+        40954,
+        17601
+      ],
+      [
+        17451,
+        41276
+      ]
+    ]
+  },
+  "train_augmentation_pairs": 1107646,
+  "epoch_seconds": 22.589248599950224,
+  "elapsed_seconds": 92.76069919997826
+}

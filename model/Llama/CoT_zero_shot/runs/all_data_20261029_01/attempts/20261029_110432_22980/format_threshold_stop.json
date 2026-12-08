@@ -1,0 +1,8 @@
+{
+  "stopped_utc": "2026-10-29T04:05:11.249769+00:00",
+  "threshold": 0.05,
+  "processed": 8,
+  "invalid": 8,
+  "invalid_rate": 1.0,
+  "note": "Stopped immediately after a committed batch; resume only with user authorization"
+}

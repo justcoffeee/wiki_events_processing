@@ -1,0 +1,11 @@
+{
+  "origin": "Manually authored synthetic demonstration set, fixed before inference; no rows sampled from data_ai.csv or any evaluation output.",
+  "examples": [
+    {"id":"synthetic_01","A":"Cô nhập học chương trình cử nhân ngành sinh học.","B":"Cô nhận bằng cử nhân ngành sinh học.","label":"A_BEFORE_B"},
+    {"id":"synthetic_02","A":"Ông nghỉ hưu, kết thúc công việc tại nhà máy.","B":"Ông được tuyển dụng vào làm việc tại nhà máy.","label":"B_BEFORE_A"},
+    {"id":"synthetic_03","A":"Bà thành lập một công ty xuất bản.","B":"Bà giải thể công ty xuất bản do mình sáng lập.","label":"A_BEFORE_B"},
+    {"id":"synthetic_04","A":"Cô bảo vệ thành công luận án tiến sĩ ngành vật lý.","B":"Cô được nhận vào chương trình nghiên cứu sinh ngành vật lý.","label":"B_BEFORE_A"},
+    {"id":"synthetic_05","A":"Ông khởi quay bộ phim do mình làm đạo diễn.","B":"Bộ phim do ông làm đạo diễn được công chiếu tại rạp.","label":"A_BEFORE_B"},
+    {"id":"synthetic_06","A":"Bà đắc cử đại biểu quốc hội.","B":"Bà công bố ứng cử đại biểu quốc hội.","label":"B_BEFORE_A"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "verified_utc": "2026-10-22T20:10:29.026269+00:00",
+  "n_pairs": 796766,
+  "n_clear": 377920,
+  "n_uncertain": 418846,
+  "statuses": {
+    "valid_constrained_label": 796766
+  },
+  "errors": {},
+  "recomputed_metrics": {
+    "pairwise_accuracy_clear": 0.4777704276037257,
+    "pairwise_accuracy_all": 0.2266148404926917,
+    "macro_f1_clear": 0.34276966245167306,
+    "macro_f1_all": 0.2409887387515646,
+    "coverage_clear": 0.4743174282035127
+  },
+  "n_evaluated_persons": 15418,
+  "exact_match_count": 108,
+  "protected_files_checked": 300,
+  "changed_protected_files": [],
+  "added_files_outside_scope": [],
+  "reference_comparison": {
+    "reference_run": "C:\\Code\\wiki_events_processing\\model\\qwen\\zero_shot\\runs\\all_data_20261022_01",
+    "identical_events_and_oriented_pairs": true,
+    "canonical_input_hashes": {
+      "events": "95465354afff84efaecb43db3e7f4dde52c6cf0f4cfc3dc9003d351ea01fe35a",
+      "pairs": "5cdeb40166bc32c737da90150d0c6494475b541b27ba462396d39cb861c6cb9a"
+    }
+  },
+  "passed": true
+}

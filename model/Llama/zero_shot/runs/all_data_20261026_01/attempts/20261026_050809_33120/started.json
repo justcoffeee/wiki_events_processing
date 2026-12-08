@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-10-25T22:08:09.107414+00:00",
+  "command": [
+    "model/Llama/zero_shot/run.py",
+    "--data",
+    "data process/data_ai.csv",
+    "--seed",
+    "42",
+    "--batch-size",
+    "64",
+    "--out",
+    "model/Llama/zero_shot/runs/all_data_20261026_01"
+  ],
+  "resume": false
+}

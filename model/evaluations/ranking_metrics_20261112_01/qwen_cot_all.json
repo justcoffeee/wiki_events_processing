@@ -1,0 +1,25 @@
+{
+  "expected_persons": 15427,
+  "evaluated_persons": 0,
+  "excluded_persons": 15427,
+  "excluded_incomplete_persons": 15418,
+  "excluded_no_pair_persons": 9,
+  "expected_pairs": 796766,
+  "observed_pairs": 796766,
+  "invalid_or_uncertain_pairs": 771560,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 796766,
+  "evaluated_ranking_pairs": 0,
+  "pair_coverage": 1.0,
+  "person_coverage": 0.0,
+  "kendall_tau_b_mean": null,
+  "spearman_rho_mean": null,
+  "exact_match_count": 0,
+  "exact_match_persons": 0,
+  "exact_match": null,
+  "sources": {
+    "predictions": "model\\qwen\\CoT\\runs\\all_data_20261023_01\\predictions.sqlite3",
+    "metrics": "model\\qwen\\CoT\\runs\\all_data_20261023_01\\metrics.json"
+  },
+  "note": "All-source inference; same-year pairs excluded by source pipeline; hard pair wins and saved seeded tie order. Invalid/UNCERTAIN pairs exclude the whole person."
+}

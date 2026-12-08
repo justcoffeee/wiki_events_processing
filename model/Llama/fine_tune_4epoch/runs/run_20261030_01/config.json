@@ -1,0 +1,34 @@
+{
+  "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "model_path": "C:\\Code\\wiki_events_processing\\model\\Llama\\zero_shot\\runs\\all_data_20261026_01\\model",
+  "method": "LoRA",
+  "quantization": "none; bfloat16 base weights",
+  "implementation": "local PyTorch LoRALinear, no peft/bitsandbytes dependency",
+  "epochs": 4,
+  "seed": 42,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0,
+  "micro_batch_size": 2,
+  "gradient_accumulation": 8,
+  "effective_batch_size": 16,
+  "eval_batch_size": 2,
+  "max_event_tokens": 128,
+  "max_sequence_tokens": 384,
+  "max_grad_norm": 1.0,
+  "log_every_microsteps": 25,
+  "checkpoint_policy": "adapter and optimizer after every epoch; resume from last completed epoch",
+  "selection_policy": "validation macro-F1, accuracy, then lower validation loss; test evaluated only after four epochs",
+  "trainable_parameters": 1126400,
+  "base_parameters": 1100048384,
+  "first_label_token_ids": {
+    "A_BEFORE_B": 319,
+    "B_BEFORE_A": 350
+  }
+}

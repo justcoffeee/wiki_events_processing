@@ -1,0 +1,19 @@
+{
+  "split": "test",
+  "epoch": 2,
+  "loss": 0.08557853249658365,
+  "pairwise_accuracy": 0.521484375,
+  "macro_f1": 0.4119163818605458,
+  "n_pairs": 512,
+  "invalid_outputs": 0,
+  "invalid_output_policy": "finite-label constrained first-token argmax; exact full label emitted",
+  "prediction_counts": {
+    "A_BEFORE_B": 475,
+    "B_BEFORE_A": 37
+  },
+  "kendall_tau_b_mean": 0.09276659594900585,
+  "kendall_tau_persons": 32,
+  "exact_match": 0.03125,
+  "exact_match_count": 1,
+  "exact_match_persons": 32
+}

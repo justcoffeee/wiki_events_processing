@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-10-25T22:23:31.276378+00:00",
+  "command": [
+    "model/Llama/zero_shot/run.py",
+    "--resume",
+    "model/Llama/zero_shot/runs/all_data_20261026_01",
+    "--max-invalid-rate",
+    "0.05"
+  ],
+  "resume": true
+}

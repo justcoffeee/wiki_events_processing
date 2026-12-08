@@ -1,0 +1,25 @@
+{
+  "expected_persons": 12,
+  "evaluated_persons": 0,
+  "excluded_persons": 12,
+  "excluded_incomplete_persons": 12,
+  "excluded_no_pair_persons": 0,
+  "expected_pairs": 157,
+  "observed_pairs": 157,
+  "invalid_or_uncertain_pairs": 71,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 157,
+  "evaluated_ranking_pairs": 0,
+  "pair_coverage": 1.0,
+  "person_coverage": 0.0,
+  "kendall_tau_b_mean": null,
+  "spearman_rho_mean": null,
+  "exact_match_count": 0,
+  "exact_match_persons": 0,
+  "exact_match": null,
+  "sources": {
+    "predictions": "model\\qwen\\runs\\qwen05b_zero_shot_smoke_02\\predictions.jsonl",
+    "dataset": "model\\experiments\\runs\\smoke_dataset\\manifest.json"
+  },
+  "note": "Smoke test only: 12 persons, 157 pairs. Hard pair wins, event-id tie break; invalid/UNCERTAIN excludes entire person."
+}

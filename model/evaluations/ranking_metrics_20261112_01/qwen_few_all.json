@@ -1,0 +1,25 @@
+{
+  "expected_persons": 15427,
+  "evaluated_persons": 115,
+  "excluded_persons": 15312,
+  "excluded_incomplete_persons": 15303,
+  "excluded_no_pair_persons": 9,
+  "expected_pairs": 796766,
+  "observed_pairs": 796766,
+  "invalid_or_uncertain_pairs": 418846,
+  "missing_pairs": 0,
+  "excluded_ranking_pairs": 795414,
+  "evaluated_ranking_pairs": 1352,
+  "pair_coverage": 1.0,
+  "person_coverage": 0.007454462954560186,
+  "kendall_tau_b_mean": 0.02530225396367224,
+  "spearman_rho_mean": 0.022785450354180527,
+  "exact_match_count": 11,
+  "exact_match_persons": 115,
+  "exact_match": 0.09565217391304348,
+  "sources": {
+    "predictions": "model\\qwen\\few_shot\\runs\\all_data_3shot_20261023_01\\predictions.sqlite3",
+    "metrics": "model\\qwen\\few_shot\\runs\\all_data_3shot_20261023_01\\metrics.json"
+  },
+  "note": "All-source inference; same-year pairs excluded by source pipeline; hard pair wins and saved seeded tie order. Invalid/UNCERTAIN pairs exclude the whole person."
+}
