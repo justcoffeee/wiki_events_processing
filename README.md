@@ -1,0 +1,85 @@
+# Historical Event Ordering Under Temporal Masking
+
+Can a language model put the events of a person's life in chronological order when every
+year is hidden? This repo builds a Vietnamese benchmark for that question from Wikipedia
+and compares encoder models, a BiLSTM, and small LLMs on it.
+
+**Main result:** LoRA fine-tuning lifts Qwen2.5-0.5B-Instruct from about 49% pairwise
+accuracy (zero-shot) to **74.2%** on a held-out set of people, and Kendall's tau from
+0.03 to **0.51**.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+  A[Vietnamese Wikipedia<br/>18 people categories] -->|BFS crawl, MediaWiki API| B[50,000+ biographies]
+  B --> C[Extract sentences<br/>with a year]
+  C --> D[Rule filters + Wikidata check<br/>+ POS tagging]
+  D --> E[PhoBERT event filter<br/>LLM-labelled, human review]
+  E --> F[160K events · 15K people]
+  F --> G[Mask years, split by person,<br/>build event pairs]
+  G --> H[PhoBERT · BiLSTM · Qwen · TinyLlama]
+  H --> I[Accuracy · macro-F1 ·<br/>Kendall tau · exact match]
+```
+
+### Data (`data process/`)
+
+| Step | Script | What it does |
+|---|---|---|
+| 1 | `data_downloading.py` | Breadth-first crawl of 18 Wikipedia categories (politicians, scientists, athletes, …), up to 3 levels deep, with rate limiting and retries for HTTP 429 |
+| 2 | `data_processing.py` | Clean and deduplicate the collected article URLs |
+| 3 | `data_extracting.py` | Fetch article text in batches through the MediaWiki API |
+| 4 | `data_filtering.py` | Keep sentences that describe an event of that person in a given year: drops references, lists and definitions, checks the entity on Wikidata, uses underthesea POS tags; keeps 5–15 events per person |
+| 4b | `data_filtering_ai.py` | Replaces hand-written semantic rules with a fine-tuned `vinai/phobert-base` classifier: sample → label with an LLM → train → predict → review uncertain cases by hand and retrain |
+| 5 | `data_merging.py` | Merge several filtered batches, normalise names (NFC, case-folding) and deduplicate by person |
+
+The process is documented in `data process/Bao_cao_quy_trinh_xu_ly_du_lieu_Wiki_Events.pdf`.
+
+### Models (`model/`)
+
+| Folder | Approach |
+|---|---|
+| `phobert/` | `vinai/phobert-base` pairwise classifier: "does event A come before event B?" |
+| `LSTM/`, `experiments/bilstm.py` | BiLSTM pair model (≈4M parameters) trained from scratch |
+| `qwen/` | `Qwen/Qwen2.5-0.5B-Instruct`: zero-shot, 3-shot, chain-of-thought, LoRA fine-tune |
+| `Llama/` | `TinyLlama-1.1B-Chat`: zero-shot, 3-shot, chain-of-thought, fine-tune |
+| `experiments/` | Shared CLI: prepare person-level splits, train, predict to a common JSONL format, evaluate |
+| `evaluations/` | Held-out evaluation runs and ranking metrics |
+
+Pairwise predictions are turned into a full timeline per person, which is scored with
+Kendall's tau-b and exact match.
+
+## Results
+
+Full tables, per-epoch numbers and caveats are in [`result.md`](result.md).
+
+| Model | Setting | Evaluated on | Pairwise acc. | Macro-F1 | Kendall tau-b |
+|---|---|---|---:|---:|---:|
+| **Qwen2.5-0.5B + LoRA** | 4 epochs | **held-out people** (116K pairs) | **0.742** | **0.741** | **0.506** |
+| PhoBERT-base | fine-tune | validation people (20K pairs) | 0.749 | 0.756 (binary F1) | — |
+| Qwen2.5-0.5B | zero-shot | all pairs, no training | 0.493 | 0.342 | 0.031 |
+| Qwen2.5-0.5B | 3-shot | all pairs, no training | 0.227 | 0.241 | −0.001 |
+| TinyLlama-1.1B | zero-shot | all pairs, no training | 0.499 | 0.333 | 0.033 |
+| TinyLlama-1.1B | 3-shot | all pairs, no training | 0.470 | 0.411 | 0.016 |
+
+Notes:
+- Zero-shot and few-shot runs score `UNCERTAIN` answers and parse failures as wrong, so
+  they mostly show that sub-1B models can't do this task without training. Chain-of-thought
+  made it worse: most outputs failed to parse.
+- The BiLSTM reached 0.756 accuracy on the **training** set only; it has no held-out
+  score, so it is left out of the table.
+- Splits and metric definitions differ between runs, so rows are not a strictly fair
+  comparison. Only the LoRA row uses a test set of people never seen in training.
+
+## Repository contents
+
+Model weights, checkpoints, the large CSV/JSONL data files and prediction caches
+(about 20 GB) are not in Git; see `.gitignore`. The repo holds the code, configs,
+run manifests, metrics and reports.
+
+## Running
+
+Requires Python 3, PyTorch and Hugging Face Transformers
+(`model/experiments/requirements.txt`). Run commands from the repository root; see
+[`model/README.md`](model/README.md) and [`model/experiments/README.md`](model/experiments/README.md)
+for the CLI. Each run writes to a new output folder and never overwrites earlier results.
