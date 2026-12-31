@@ -1,0 +1,71 @@
+{
+  "keyword": {
+    "early": "\\b(sinh ra|chào đời|sinh năm|sinh ngày|tuổi thơ|thời thơ ấu|theo học|nhập học|tốt nghiệp|trung học|đại học|bắt đầu|lần đầu|đầu tiên|ra mắt|gia nhập|đầu tay)\\b",
+    "late": "\\b(qua đời|mất|từ trần|tử trận|an táng|nghỉ hưu|giải nghệ|từ chức|truy tặng|cuối cùng|tưởng niệm|di sản|bị xử tử|kỷ niệm)\\b",
+    "test_pairs_with_signal": 0.45016971931698746,
+    "note": "Keywords were written by hand once, before any test score was computed, and not tuned."
+  },
+  "tfidf": {
+    "features": 129068,
+    "train_pairs": 553823,
+    "chosen_C": 0.1,
+    "validation_accuracy": {
+      "0.03": 0.7099128596033492,
+      "0.1": 0.7158216947187122,
+      "0.3": 0.7142784058934875,
+      "1": 0.7055132074828192,
+      "3": 0.6957759929059872
+    },
+    "iterations": {
+      "0.03": 9,
+      "0.1": 11,
+      "0.3": 14,
+      "1": 21,
+      "3": 27
+    },
+    "strongest_later": [
+      "thọ <mask>",
+      "<mask> năm",
+      "qua đời",
+      "giải nghệ",
+      "ông qua",
+      "ông mất",
+      "truy",
+      "tháng <mask>",
+      "đầu năm",
+      "nobel",
+      "giải nobel",
+      "hưu",
+      "thọ",
+      "đến năm",
+      "táng",
+      "ngày <mask>",
+      "<mask>",
+      "đá thế",
+      "hưởng thọ",
+      "từ chức"
+    ],
+    "strongest_earlier": [
+      "sinh ra",
+      "cha",
+      "học",
+      "sinh",
+      "chào đời",
+      "mẹ",
+      "đầu sự",
+      "trẻ",
+      "kể từ",
+      "<mask> hoffenheim",
+      "tiên kể",
+      "nhập học",
+      "chào",
+      "đỗ",
+      "u <mask>",
+      "tuổi",
+      "những năm",
+      "sinh tại",
+      "mới <mask>",
+      "đội trẻ"
+    ]
+  }
+}

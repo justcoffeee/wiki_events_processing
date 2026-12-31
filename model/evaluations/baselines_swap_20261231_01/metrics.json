@@ -1,0 +1,696 @@
+{
+  "results": [
+    {
+      "scope": "shared_test",
+      "model": "qwen_lora",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.7417337215913986,
+      "macro_f1": 0.741446013527903,
+      "kendall_tau_b": 0.5059990608734899,
+      "spearman_rho": 0.6126381682103204,
+      "exact_match_count": 133,
+      "exact_match": 0.057501080847384346,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.6082955040109446
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.675011870332801
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.7458744120538917
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.8214961243185106
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.854970568999346
+        }
+      },
+      "contradicts_itself_when_swapped": 0.11844168375346761
+    },
+    {
+      "scope": "shared_test",
+      "model": "lstm",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.6955648982545617,
+      "macro_f1": 0.6955648900975322,
+      "kendall_tau_b": 0.4102805368929014,
+      "spearman_rho": 0.5095285023606937,
+      "exact_match_count": 98,
+      "exact_match": 0.04236921746649373,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.5877743921397923
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.642724565114171
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.7002471366692354
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.7587805511256166
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.783600392413342
+        }
+      },
+      "contradicts_itself_when_swapped": 0.011475438082602478
+    },
+    {
+      "scope": "shared_test",
+      "model": "tfidf",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.7120026879404517,
+      "macro_f1": 0.7120026617553262,
+      "kendall_tau_b": 0.44514105376317653,
+      "spearman_rho": 0.5488592265392268,
+      "exact_match_count": 119,
+      "exact_match": 0.0514483354950281,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.5932466886387663
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.6587387231838391
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.7188488214504
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.7762489337239922
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.8063276651406148
+        }
+      }
+    },
+    {
+      "scope": "shared_test",
+      "model": "keyword",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.5694126160897358,
+      "macro_f1": 0.5694093434766944,
+      "kendall_tau_b": 0.17636445008208235,
+      "spearman_rho": 0.22636402859595484,
+      "exact_match_count": 27,
+      "exact_match": 0.011673151750972763,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.5169454635905727
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.5380066473863685
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.5640828040711116
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.6030857100471015
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.6400425114453892
+        }
+      }
+    },
+    {
+      "scope": "shared_test",
+      "model": "random",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.4994313972121233,
+      "macro_f1": 0.4994300132967846,
+      "kendall_tau_b": 0.02810952044024467,
+      "spearman_rho": 0.035500841734484354,
+      "exact_match_count": 24,
+      "exact_match": 0.010376134889753566,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.4967974628443505
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.5042517373850736
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.4969838696819112
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.5001668953751437
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.499672988881622
+        }
+      }
+    },
+    {
+      "scope": "shared_test",
+      "model": "qwen_lora_both_orders",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.7481951169081793,
+      "macro_f1": 0.7481948989153876,
+      "kendall_tau_b": 0.5141871417015217,
+      "spearman_rho": 0.6197380299868386,
+      "exact_match_count": 146,
+      "exact_match": 0.06312148724600086,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.6119644300727567
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.680795959770363
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.7533682336371609
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.8284686422134035
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.862083060824068
+        }
+      }
+    },
+    {
+      "scope": "shared_test",
+      "model": "lstm_both_orders",
+      "pairs": 116074,
+      "people": 2313,
+      "accuracy": 0.6959181211985458,
+      "macro_f1": 0.6959179694416062,
+      "kendall_tau_b": 0.4097066483068355,
+      "spearman_rho": 0.5085747661604317,
+      "exact_match_count": 100,
+      "exact_match": 0.043233895373973194,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 16081,
+          "accuracy": 0.5888937255145824
+        },
+        "2-3": {
+          "pairs": 23167,
+          "accuracy": 0.6438036862778953
+        },
+        "4-10": {
+          "pairs": 37631,
+          "accuracy": 0.7003800058462438
+        },
+        "11-30": {
+          "pairs": 26963,
+          "accuracy": 0.7588176389867596
+        },
+        "31+": {
+          "pairs": 12232,
+          "accuracy": 0.782946370176586
+        }
+      }
+    },
+    {
+      "scope": "clean_people",
+      "model": "qwen_lora",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7421649587105761,
+      "macro_f1": 0.7418959256101586,
+      "kendall_tau_b": 0.5041173246177656,
+      "spearman_rho": 0.6124238097417133,
+      "exact_match_count": 62,
+      "exact_match": 0.05285592497868713,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.6059069590569147
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.6658026611370312
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.7437045327364298
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.823569904316101
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.8541823096561045
+        }
+      },
+      "contradicts_itself_when_swapped": 0.11808111962325474
+    },
+    {
+      "scope": "clean_people",
+      "model": "lstm",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.6983550558816701,
+      "macro_f1": 0.6983550120052953,
+      "kendall_tau_b": 0.4100701930416912,
+      "spearman_rho": 0.5102522830870748,
+      "exact_match_count": 49,
+      "exact_match": 0.041773231031543054,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.5868931423501077
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.6446345256609642
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.6958335453019281
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.7674674743580918
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.7804475146418381
+        }
+      },
+      "contradicts_itself_when_swapped": 0.011143169833847378
+    },
+    {
+      "scope": "clean_people",
+      "model": "phobert",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7362617318343117,
+      "macro_f1": 0.7360032551788804,
+      "kendall_tau_b": 0.4957265975848648,
+      "spearman_rho": 0.6037657996978495,
+      "exact_match_count": 64,
+      "exact_match": 0.05456095481670929,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.5958930155913297
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.6587178157940211
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.7343439995930203
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.8195773387485372
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.8612404264904641
+        }
+      },
+      "contradicts_itself_when_swapped": 0.09317480847676848
+    },
+    {
+      "scope": "clean_people",
+      "model": "tfidf",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.714970318044639,
+      "macro_f1": 0.7149702834819373,
+      "kendall_tau_b": 0.44735437804708167,
+      "spearman_rho": 0.5516836470979589,
+      "exact_match_count": 61,
+      "exact_match": 0.05200341005967604,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.59094942324756
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.6543977881458442
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.7164877651727121
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.789082398292834
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.8010211743505031
+        }
+      }
+    },
+    {
+      "scope": "clean_people",
+      "model": "keyword",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.5668424369051173,
+      "macro_f1": 0.5668403616342086,
+      "kendall_tau_b": 0.1670069728079491,
+      "spearman_rho": 0.2135207533714565,
+      "exact_match_count": 11,
+      "exact_match": 0.00937766410912191,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.5169222968690582
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.538966649386556
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.5532380322531414
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.5996420458456667
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.6430394954197327
+        }
+      }
+    },
+    {
+      "scope": "clean_people",
+      "model": "random",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.4996020296487912,
+      "macro_f1": 0.49960164315139943,
+      "kendall_tau_b": 0.024654719650059918,
+      "spearman_rho": 0.03265998441665814,
+      "exact_match_count": 10,
+      "exact_match": 0.008525149190110827,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.500190138167068
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.5077760497667185
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.49524342473419136
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.49700557582432714
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.503228713019973
+        }
+      }
+    },
+    {
+      "scope": "clean_people",
+      "model": "qwen_lora_both_orders",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7481179318807416,
+      "macro_f1": 0.7481178850616502,
+      "kendall_tau_b": 0.5116540645630924,
+      "spearman_rho": 0.6176349314508779,
+      "exact_match_count": 67,
+      "exact_match": 0.05711849957374254,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.6088224109519584
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.6719371003974426
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.7503179528920995
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.8293522406553314
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.8618411172848776
+        }
+      }
+    },
+    {
+      "scope": "clean_people",
+      "model": "lstm_both_orders",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.6990846681922197,
+      "macro_f1": 0.6990843993649207,
+      "kendall_tau_b": 0.4101977694644698,
+      "spearman_rho": 0.5100607841249899,
+      "exact_match_count": 50,
+      "exact_match": 0.042625745950554135,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.58765369501838
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.645239329531709
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.697156229333062
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.7679493357196944
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.7801471692446313
+        }
+      }
+    },
+    {
+      "scope": "clean_people",
+      "model": "phobert_both_orders",
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7404735847179386,
+      "macro_f1": 0.7404735760832653,
+      "kendall_tau_b": 0.49686095900611194,
+      "spearman_rho": 0.6053674593542502,
+      "exact_match_count": 66,
+      "exact_match": 0.056265984654731455,
+      "accuracy_by_year_gap": {
+        "1-1": {
+          "pairs": 7889,
+          "accuracy": 0.5974141209278743
+        },
+        "2-3": {
+          "pairs": 11574,
+          "accuracy": 0.6613962329358908
+        },
+        "4-10": {
+          "pairs": 19657,
+          "accuracy": 0.7407030574350104
+        },
+        "11-30": {
+          "pairs": 14527,
+          "accuracy": 0.8237075789908447
+        },
+        "31+": {
+          "pairs": 6659,
+          "accuracy": 0.8651449166541523
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "shared_test",
+      "comparison": "tfidf - lstm",
+      "metric": "accuracy",
+      "difference": 0.016437789685890037,
+      "ci95": [
+        0.01255524098449873,
+        0.02024374012060044
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "tfidf - lstm",
+      "metric": "kendall_tau_b",
+      "difference": 0.03486051687027507,
+      "ci95": [
+        0.02610860611207126,
+        0.04341430938121541
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "qwen_lora - tfidf",
+      "metric": "accuracy",
+      "difference": 0.02973103365094681,
+      "ci95": [
+        0.02563271869836812,
+        0.03402979236618383
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "qwen_lora - tfidf",
+      "metric": "kendall_tau_b",
+      "difference": 0.06085800711031333,
+      "ci95": [
+        0.051435828529595794,
+        0.07064253394020194
+      ]
+    },
+    {
+      "scope": "clean_people",
+      "comparison": "phobert - tfidf",
+      "metric": "accuracy",
+      "difference": 0.02129141378967267,
+      "ci95": [
+        0.015511061857911774,
+        0.02719033985599555
+      ]
+    },
+    {
+      "scope": "clean_people",
+      "comparison": "phobert - tfidf",
+      "metric": "kendall_tau_b",
+      "difference": 0.0483722195377831,
+      "ci95": [
+        0.03514393689123743,
+        0.061889566471616676
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "qwen_lora_both_orders - qwen_lora",
+      "metric": "accuracy",
+      "difference": 0.006461395316780675,
+      "ci95": [
+        0.005030752593713369,
+        0.007855831078593214
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "qwen_lora_both_orders - qwen_lora",
+      "metric": "kendall_tau_b",
+      "difference": 0.008188080828031899,
+      "ci95": [
+        0.0038226338869917762,
+        0.012467300973000426
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "lstm_both_orders - lstm",
+      "metric": "accuracy",
+      "difference": 0.0003532229439840102,
+      "ci95": [
+        -8.631300689727034e-05,
+        0.0007944295782644253
+      ]
+    },
+    {
+      "scope": "shared_test",
+      "comparison": "lstm_both_orders - lstm",
+      "metric": "kendall_tau_b",
+      "difference": -0.0005738885860659678,
+      "ci95": [
+        -0.0020184824018034627,
+        0.0008361314263520098
+      ]
+    },
+    {
+      "scope": "clean_people",
+      "comparison": "phobert_both_orders - phobert",
+      "metric": "accuracy",
+      "difference": 0.004211852883626836,
+      "ci95": [
+        0.0025073337954527727,
+        0.005962722391820896
+      ]
+    },
+    {
+      "scope": "clean_people",
+      "comparison": "phobert_both_orders - phobert",
+      "metric": "kendall_tau_b",
+      "difference": 0.0011343614212471266,
+      "ci95": [
+        -0.003564793803631115,
+        0.005926628461183297
+      ]
+    },
+    {
+      "scope": "clean_people",
+      "comparison": "phobert_both_orders - qwen_lora_both_orders",
+      "metric": "accuracy",
+      "difference": -0.007644347162803038,
+      "ci95": [
+        -0.012999817348430054,
+        -0.0023198351409935013
+      ]
+    },
+    {
+      "scope": "clean_people",
+      "comparison": "phobert_both_orders - qwen_lora_both_orders",
+      "metric": "kendall_tau_b",
+      "difference": -0.014793105556980404,
+      "ci95": [
+        -0.02793392801111737,
+        -0.0015516978657196955
+      ]
+    }
+  ],
+  "bootstrap": "10000 paired resamples of people, seed 42"
+}
