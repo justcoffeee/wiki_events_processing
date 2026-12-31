@@ -37,7 +37,7 @@ Các [`result_epoch_1.csv`](model/phobert/result_epoch_1.csv), [`result_epoch_2.
 
 ### LSTM toàn dữ liệu, 4 epoch
 
-Toàn bộ metric dưới đây thuộc **tập train** của run `all_data_4epochs_01`; run holdout có validation/test nằm ở [mục LSTM và Qwen: train/test](#lstm-và-qwen-traintest). `optimization_loss` và metric `online_train_*` được ghi khi tối ưu; `train_loss`, `train_accuracy`, `train_macro_f1` là đo lại trên tập train sau epoch. Không có validation hay test được lưu. Nguồn: [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json), [`completion.json`](model/LSTM/runs/all_data_4epochs_01/completion.json).
+Toàn bộ metric dưới đây thuộc **tập train** của run `all_data_4epochs_01`; run holdout có validation/test nằm ở bảng LSTM holdout ngay dưới. `optimization_loss` và metric `online_train_*` được ghi khi tối ưu; `train_loss`, `train_accuracy`, `train_macro_f1` là đo lại trên tập train sau epoch. Không có validation hay test được lưu. Nguồn: [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json), [`completion.json`](model/LSTM/runs/all_data_4epochs_01/completion.json).
 
 | Epoch | Optimization loss | Online train accuracy / macro-F1 | Train loss | Train accuracy | Train macro-F1 | Validation loss / metric | Test metric | Nguồn |
 |---:|---:|---|---:|---:|---:|---|---|---|
@@ -46,16 +46,27 @@ Toàn bộ metric dưới đây thuộc **tập train** của run `all_data_4epo
 | 3 | 0,53983 | 0,71882 / 0,71882 | 0,51335 | 0,73792 | 0,73792 | — | — | [`epoch_03_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_03_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
 | 4 | 0,51755 | 0,73594 / 0,73594 | 0,49286 | 0,75618 | 0,75618 | — | — | [`epoch_04_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_04_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
 
+### LSTM holdout, 4 epoch
+
+Cùng split với Qwen fine-tune: 553.823 cặp train, 117.282 validation, 116.074 test. Epoch 4 được chọn theo validation loss; test không tham gia việc chọn. Test epoch 4 là kết quả chính thức của run; các số còn lại được đo lại từ checkpoint từng epoch nên có thể lệch rất nhỏ so với log huấn luyện ở [mục LSTM và Qwen: train/test](#lstm-và-qwen-traintest). Nguồn chọn epoch: [`history.json`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/history.json).
+
+| Epoch | Train loss | Validation loss | Validation accuracy / macro-F1 | Test loss | Test accuracy / macro-F1 | Test tau-b | Test exact-match | Chọn làm best | Nguồn |
+|---:|---:|---:|---|---:|---|---:|---|---|---|
+| 1 | 0,58311 | 0,58972 | 0,67576 / 0,67576 | 0,59368 | 0,67292 / 0,67292 | 0,36582 | 83/2.313 = 0,03588 | Không | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_1_validation_metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_1_test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_1_test.json) |
+| 2 | 0,55259 | 0,57204 | 0,69195 / 0,69194 | 0,57678 | 0,68710 / 0,68708 | 0,39929 | 107/2.313 = 0,04626 | Không | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_2_validation_metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_2_test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_2_test.json) |
+| 3 | 0,52403 | 0,56431 | 0,69974 / 0,69974 | 0,57108 | 0,69411 / 0,69409 | 0,41073 | 111/2.313 = 0,04799 | Không | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_3_validation_metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_3_test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_3_test.json) |
+| 4 | 0,49917 | 0,56425 | 0,70115 / 0,70115 | 0,56925 | 0,69556 / 0,69556 | 0,41028 | 98/2.313 = 0,04237 | Có | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_4_validation_metrics.json), [`test`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_4_test.json) |
+
 ### Qwen fine-tune, 4 epoch
 
-Loss là cross-entropy trên token nhãn và EOS; các file lịch sử không lưu accuracy/F1 theo từng epoch. Cột test để `—` vì test chỉ chạy **sau khi đủ 4 epoch**, bằng adapter tốt nhất theo validation loss (epoch 1). Nguồn: [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json), [`config.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/config.json), [`completion.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/completion.json).
+Loss là cross-entropy trên token nhãn và EOS; các file lịch sử không lưu accuracy/F1 theo từng epoch. Adapter epoch 1 được chọn theo validation loss và chạy test sau khi đủ 4 epoch; điểm validation/test của epoch 2–4 được suy luận bổ sung sau đó và **không dùng để chọn epoch**. Trên test, epoch 2 nhỉnh hơn epoch 1 một chút, nhưng kết quả chính thức vẫn là epoch 1. Nguồn: [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json), [`config.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/config.json), [`completion.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/completion.json).
 
-| Epoch | Train completion loss | Train metric khác | Validation completion loss | Validation metric khác | Test tại epoch | Chọn làm best | Nguồn |
-|---:|---:|---|---:|---|---|---|---|
-| 1 | 0,13304 | — | 0,12604 | — | — | Có | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json) |
-| 2 | 0,10894 | — | 0,12831 | — | — | Không | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json) |
-| 3 | 0,09230 | — | 0,14398 | — | — | Không | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json) |
-| 4 | 0,08202 | — | 0,15183 | — | — | Không | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json) |
+| Epoch | Train completion loss | Train metric khác | Validation completion loss | Validation accuracy / macro-F1 | Test accuracy / macro-F1 | Test tau-b | Test exact-match | Chọn làm best | Nguồn |
+|---:|---:|---|---:|---|---|---:|---|---|---|
+| 1 | 0,13304 | — | 0,12604 | 0,74212 / 0,74184 | 0,74173 / 0,74145 | 0,50600 | 133/2.313 = 0,05750 | Có | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json), [`validation`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/validation/metrics.json), [`test`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/test/metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_1_test.json) |
+| 2 | 0,10894 | — | 0,12831 | 0,74212 / 0,74210 | 0,74372 / 0,74371 | 0,50863 | 131/2.313 = 0,05664 | Không | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json), [`validation`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_2_validation/metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_2_test/metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_2_test.json) |
+| 3 | 0,09230 | — | 0,14398 | 0,73328 / 0,73324 | 0,73796 / 0,73791 | 0,49605 | 118/2.313 = 0,05102 | Không | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json), [`validation`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_3_validation/metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_3_test/metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_3_test.json) |
+| 4 | 0,08202 | — | 0,15183 | 0,73177 / 0,73177 | 0,73478 / 0,73478 | 0,48700 | 111/2.313 = 0,04799 | Không | [`history.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/history.json), [`validation`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_4_validation/metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_4_test/metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_4_test.json) |
 
 Sau huấn luyện, adapter epoch 1 đạt **validation** accuracy 0,74212, macro-F1 0,74184, tau-b 0,50765, exact-match 143/2.312 = 0,06185; trên **test holdout** đạt accuracy 0,74173, macro-F1 0,74145, tau-b 0,50600, exact-match 133/2.313 = 0,05750. Nguồn: [`validation/metrics.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/validation/metrics.json), [`test/metrics.json`](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/test/metrics.json).
 
