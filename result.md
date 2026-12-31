@@ -36,17 +36,6 @@ Với các lần suy luận toàn dữ liệu, `pairwise_accuracy_all` và `macr
 
 Các [`result_epoch_1.csv`](model/phobert/result_epoch_1.csv), [`result_epoch_2.csv`](model/phobert/result_epoch_2.csv), [`result_epoch_3.csv`](model/phobert/result_epoch_3.csv), [`result_epoch_4.csv`](model/phobert/result_epoch_4.csv) lưu kết quả xếp hạng **100 nhân vật validation mỗi epoch** ở mức từng nhân vật. Tau-b, Rho và exact-match tổng hợp từ bốn CSV này nằm ở [bảng ranking bổ sung](#bổ-sung-kendalls-tau-b-spearmans-rho-và-exact-match-12112026); đây là validation nên không đưa vào cột test. Cột test lấy từ [mục so sánh trên cùng cặp test](#5-phobert-qwen-và-lstm-trên-cùng-cặp-test).
 
-### LSTM toàn dữ liệu, 4 epoch
-
-Toàn bộ metric dưới đây thuộc **tập train** của run `all_data_4epochs_01`; run holdout có validation/test nằm ở bảng LSTM holdout ngay dưới. `optimization_loss` và metric `online_train_*` được ghi khi tối ưu; `train_loss`, `train_accuracy`, `train_macro_f1` là đo lại trên tập train sau epoch. Không có validation hay test được lưu. Nguồn: [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json), [`completion.json`](model/LSTM/runs/all_data_4epochs_01/completion.json).
-
-| Epoch | Optimization loss | Online train accuracy / macro-F1 | Train loss | Train accuracy | Train macro-F1 | Validation loss / metric | Test metric | Nguồn |
-|---:|---:|---|---:|---:|---:|---|---|---|
-| 1 | 0,61633 | 0,64745 / 0,64744 | 0,57135 | 0,69278 | 0,69278 | — | — | [`epoch_01_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_01_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
-| 2 | 0,56504 | 0,69828 / 0,69828 | 0,54487 | 0,71998 | 0,71998 | — | — | [`epoch_02_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_02_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
-| 3 | 0,53983 | 0,71882 / 0,71882 | 0,51335 | 0,73792 | 0,73792 | — | — | [`epoch_03_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_03_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
-| 4 | 0,51755 | 0,73594 / 0,73594 | 0,49286 | 0,75618 | 0,75618 | — | — | [`epoch_04_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_04_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
-
 ### LSTM holdout, 4 epoch
 
 Cùng split với Qwen fine-tune: 553.823 cặp train, 117.282 validation, 116.074 test. Epoch 4 được chọn theo validation loss; test không tham gia việc chọn. Test epoch 4 là kết quả chính thức của run; các số còn lại được đo lại từ checkpoint từng epoch nên có thể lệch rất nhỏ so với log huấn luyện ở [mục LSTM và Qwen: train/test](#lstm-và-qwen-traintest). Nguồn chọn epoch: [`history.json`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/history.json).
@@ -57,6 +46,17 @@ Cùng split với Qwen fine-tune: 553.823 cặp train, 117.282 validation, 116.0
 | 2 | 0,55259 | 0,57204 | 0,69195 / 0,69194 | 0,57678 | 0,68710 / 0,68708 | 0,39929 | 107/2.313 = 0,04626 | Không | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_2_validation_metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_2_test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_2_test.json) |
 | 3 | 0,52403 | 0,56431 | 0,69974 / 0,69974 | 0,57108 | 0,69411 / 0,69409 | 0,41073 | 111/2.313 = 0,04799 | Không | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_3_validation_metrics.json), [`test`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_3_test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_3_test.json) |
 | 4 | 0,49917 | 0,56425 | 0,70115 / 0,70115 | 0,56925 | 0,69556 / 0,69556 | 0,41028 | 98/2.313 = 0,04237 | Có | [`validation`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_4_validation_metrics.json), [`test`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_metrics.json), [`ranking`](model/evaluations/ranking_metrics_20261112_01/lstm_holdout_epoch_4_test.json) |
+
+### LSTM toàn dữ liệu, 4 epoch (chỉ có điểm train)
+
+Run `all_data_4epochs_01` học trên toàn bộ dữ liệu nên **chỉ có điểm train và không thể có điểm test hợp lệ**. Khi báo cáo kết quả LSTM, dùng điểm test ở bảng LSTM holdout ngay trên. `optimization_loss` và metric `online_train_*` được ghi khi tối ưu; `train_loss`, `train_accuracy`, `train_macro_f1` là đo lại trên tập train sau epoch. Nguồn: [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json), [`completion.json`](model/LSTM/runs/all_data_4epochs_01/completion.json).
+
+| Epoch | Optimization loss | Online train accuracy / macro-F1 | Train loss | Train accuracy | Train macro-F1 | Nguồn |
+|---:|---:|---|---:|---:|---:|---|
+| 1 | 0,61633 | 0,64745 / 0,64744 | 0,57135 | 0,69278 | 0,69278 | [`epoch_01_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_01_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
+| 2 | 0,56504 | 0,69828 / 0,69828 | 0,54487 | 0,71998 | 0,71998 | [`epoch_02_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_02_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
+| 3 | 0,53983 | 0,71882 / 0,71882 | 0,51335 | 0,73792 | 0,73792 | [`epoch_03_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_03_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
+| 4 | 0,51755 | 0,73594 / 0,73594 | 0,49286 | 0,75618 | 0,75618 | [`epoch_04_metrics.json`](model/LSTM/runs/all_data_4epochs_01/epoch_04_metrics.json), [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json) |
 
 ### Qwen fine-tune, 4 epoch
 
