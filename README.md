@@ -66,8 +66,10 @@ Full tables, per-epoch numbers and caveats are in [`result.md`](result.md).
 
 Notes:
 - Zero-shot and few-shot runs score `UNCERTAIN` answers and parse failures as wrong, so
-  they mostly show that sub-1B models can't do this task without training. Chain-of-thought
-  made it worse: most outputs failed to parse.
+  they mostly show that sub-1B models can't do this task without training.
+- Chain-of-thought didn't help. With Qwen, most outputs failed to parse (accuracy 0.015).
+  With TinyLlama, output was limited to the labels, so nothing failed to parse, but it gave
+  the same label to almost every pair and scored the same as zero-shot (0.499).
 - The BiLSTM row is a separate run trained only on the training split, using the same
   person-level split as Qwen + LoRA. An earlier run trained on all the data reached 0.756,
   but that is training accuracy, so it is not in the table.
