@@ -56,6 +56,8 @@ Full tables, per-epoch numbers and caveats are in [`result.md`](result.md).
 | Model | Setting | Evaluated on | Pairwise acc. | Macro-F1 | Kendall tau-b |
 |---|---|---|---:|---:|---:|
 | **Qwen2.5-0.5B + LoRA** | 4 epochs | **held-out people** (116K pairs) | **0.742** | **0.741** | **0.506** |
+| BiLSTM | 4 epochs, from scratch | held-out people (same 116K pairs) | 0.696 | 0.696 | 0.410 |
+| TinyLlama-1.1B + LoRA | 4 epochs, 4,096 training pairs | held-out people (**only 512 pairs**, 32 people) | 0.545 | 0.489 | 0.151 |
 | PhoBERT-base | fine-tune | validation people (20K pairs) | 0.749 | 0.756 (binary F1) | — |
 | Qwen2.5-0.5B | zero-shot | all pairs, no training | 0.493 | 0.342 | 0.031 |
 | Qwen2.5-0.5B | 3-shot | all pairs, no training | 0.227 | 0.241 | −0.001 |
@@ -66,10 +68,15 @@ Notes:
 - Zero-shot and few-shot runs score `UNCERTAIN` answers and parse failures as wrong, so
   they mostly show that sub-1B models can't do this task without training. Chain-of-thought
   made it worse: most outputs failed to parse.
-- The BiLSTM reached 0.756 accuracy on the **training** set only; it has no held-out
-  score, so it is left out of the table.
+- The BiLSTM row is a separate run trained only on the training split, using the same
+  person-level split as Qwen + LoRA. An earlier run trained on all the data reached 0.756,
+  but that is training accuracy, so it is not in the table.
+- The TinyLlama + LoRA run is a small trial: it was tested on **only 512 pairs from 32
+  people**, on a different split, so its score is a rough indication and can't be compared
+  directly with the 116K-pair rows.
 - Splits and metric definitions differ between runs, so rows are not a strictly fair
-  comparison. Only the LoRA row uses a test set of people never seen in training.
+  comparison. Only Qwen + LoRA and the BiLSTM share the same test set. The PhoBERT score
+  is on validation people, also used to pick its checkpoint, not on a separate test set.
 
 ## Repository contents
 
