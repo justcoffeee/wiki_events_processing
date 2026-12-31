@@ -7,6 +7,7 @@ Báo cáo này chỉ ghi các kết quả đã lưu trong repo. Nguồn dữ li�
 | Model và cách chạy | Model ID / kiến trúc | Phạm vi đánh giá | Số cặp | Metric đã lưu | Parse lỗi / `UNCERTAIN` | Nguồn |
 |---|---|---|---:|---|---|---|
 | PhoBERT fine-tune, 4 epoch | `vinai/phobert-base`, classifier nhị phân | Validation chia theo nhân vật; cặp validation được giới hạn | 20.000 | Epoch 1 theo `trainer_state`: accuracy **0,74885**, F1 lớp dương **0,75563**; các epoch khác ở bảng dưới. File báo cáo epoch có số khác. Tau-b **0,53586**, exact-match **3/100**, đo trên mẫu khác gồm 100 nhân vật validation | Không có thống kê parse; classifier nhị phân | [`trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json), [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`pairs_val.csv`](model/phobert/pairs_val.csv), [`phobert_epoch_1_report100.json`](model/evaluations/ranking_metrics_20261112_01/phobert_epoch_1_report100.json) |
+| PhoBERT trên test chưa từng thấy | Cùng checkpoint, epoch 1 chọn bằng validation; che mọi chữ số | **Test tách theo nhân vật**: phần test chung không có câu nào trong train/validation của PhoBERT | 60.306 (1.173 nhân vật) | Test accuracy **0,73626**; macro-F1 **0,73600**; tau-b **0,49573**; exact-match **64/1.173 = 0,05456** | Classifier nhị phân | [`metrics.json`](model/evaluations/phobert_clean_test_20261231_01/metrics.json), [`clean_people.json`](model/evaluations/phobert_clean_test_20261231_01/clean_people.json) |
 | LSTM toàn dữ liệu, 4 epoch | BiLSTM cặp sự kiện, 3.955.906 tham số | **Train only**, không có validation/test | 1.593.532 cặp có hướng, tương ứng 796.766 cặp không thứ tự | Epoch 4 train accuracy **0,75618**, train macro-F1 **0,75618**; không phải metric tổng quát hóa | Không áp dụng parse; không lưu số `UNCERTAIN` | [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json), [`data_info.json`](model/LSTM/runs/all_data_4epochs_01/data_info.json) |
 | LSTM holdout, 4 epoch | Cùng kiến trúc BiLSTM, từ vựng chỉ lấy từ train | **Test holdout theo nhân vật**, cùng split với Qwen fine-tune; chọn checkpoint bằng validation | 116.074 test; 117.282 validation | Test accuracy **0,69556**; macro-F1 **0,69556**; tau-b **0,41028**; exact-match **98/2.313 = 0,04237** | 0 nhãn lỗi; 0 `UNCERTAIN` | [`test_metrics.json`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_metrics.json), [`history.json`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/history.json) |
 | Qwen zero-shot | `Qwen/Qwen2.5-0.5B-Instruct` | Suy luận toàn dữ liệu, không có holdout | 796.766 | Accuracy toàn bộ **0,49255**; macro-F1 **0,34249**; tau-b **0,03082**; exact-match **88/15.418 = 0,00571** | 0 parse lỗi; 10.150 `UNCERTAIN` | [`metrics.json`](model/qwen/zero_shot/runs/all_data_20261022_01/metrics.json) |
@@ -24,16 +25,16 @@ Với các lần suy luận toàn dữ liệu, `pairwise_accuracy_all` và `macr
 
 ### PhoBERT fine-tune, 4 epoch
 
-`train` trong `metrics_4epochs.json` là trung bình các log loss theo từng đoạn epoch do [`report_epochs.py`](model/phobert/report_epochs.py) ghi; `trainer_state.json` lưu validation tại đúng mốc epoch. **Hai nguồn validation không khớp**, dù cùng ghi epoch 1–4. Vì không có metadata giải thích nguyên nhân, không gộp hay chọn một bộ làm kết quả duy nhất. F1 trong pipeline là `sklearn.f1_score` nhị phân mặc định, **không phải macro-F1**; xem [`order_events.py`](model/phobert/order_events.py).
+`train` trong `metrics_4epochs.json` là trung bình các log loss theo từng đoạn epoch do [`report_epochs.py`](model/phobert/report_epochs.py) ghi; `trainer_state.json` lưu validation tại đúng mốc epoch. **Hai nguồn validation không khớp**, dù cùng ghi epoch 1–4. Khi chấm lại các checkpoint hiện có trên cùng 20.000 cặp, accuracy khớp với `trainer_state.json` (lệch tối đa 5 cặp), nên dùng bộ này; chưa rõ `metrics_4epochs.json` đến từ đâu. Nguồn: [`validation_check.json`](model/evaluations/phobert_clean_test_20261231_01/validation_check.json). F1 trong pipeline là `sklearn.f1_score` nhị phân mặc định, **không phải macro-F1**; xem [`order_events.py`](model/phobert/order_events.py).
 
-| Epoch | Train loss (báo cáo) | Train metric khác | Validation loss / accuracy / F1 (báo cáo) | Validation loss / accuracy / F1 (`trainer_state`) | Test tại epoch | Nguồn |
+| Epoch | Train loss (báo cáo) | Train metric khác | Validation loss / accuracy / F1 (báo cáo) | Validation loss / accuracy / F1 (`trainer_state`) | Test accuracy / macro-F1 / tau-b (60.306 cặp, che mọi chữ số) | Nguồn |
 |---:|---:|---|---|---|---|---|
-| 1 | 0,51125 | — | 0,55281 / 0,74570 / 0,74842 | 0,53923 / 0,74885 / 0,75563 | — | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-6250/trainer_state.json`](model/phobert/order_model/checkpoint-6250/trainer_state.json) |
-| 2 | 0,35935 | — | 0,59597 / 0,74055 / 0,74502 | 0,58819 / 0,74410 / 0,75109 | — | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-12500/trainer_state.json`](model/phobert/order_model/checkpoint-12500/trainer_state.json) |
-| 3 | 0,24901 | — | 0,77008 / 0,73745 / 0,74096 | 0,76657 / 0,74045 / 0,73958 | — | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-18750/trainer_state.json`](model/phobert/order_model/checkpoint-18750/trainer_state.json) |
-| 4 | 0,17994 | — | 0,85761 / 0,73725 / 0,73721 | 0,88409 / 0,73955 / 0,73873 | — | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-25000/trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json) |
+| 1 | 0,51125 | — | 0,55281 / 0,74570 / 0,74842 | 0,53923 / 0,74885 / 0,75563 | 0,73626 / 0,73600 / 0,49573 | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-6250/trainer_state.json`](model/phobert/order_model/checkpoint-6250/trainer_state.json) |
+| 2 | 0,35935 | — | 0,59597 / 0,74055 / 0,74502 | 0,58819 / 0,74410 / 0,75109 | 0,74031 / 0,74011 / 0,50265 | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-12500/trainer_state.json`](model/phobert/order_model/checkpoint-12500/trainer_state.json) |
+| 3 | 0,24901 | — | 0,77008 / 0,73745 / 0,74096 | 0,76657 / 0,74045 / 0,73958 | 0,73384 / 0,73384 / 0,48864 | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-18750/trainer_state.json`](model/phobert/order_model/checkpoint-18750/trainer_state.json) |
+| 4 | 0,17994 | — | 0,85761 / 0,73725 / 0,73721 | 0,88409 / 0,73955 / 0,73873 | 0,73578 / 0,73578 / 0,49469 | [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`checkpoint-25000/trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json) |
 
-Các [`result_epoch_1.csv`](model/phobert/result_epoch_1.csv), [`result_epoch_2.csv`](model/phobert/result_epoch_2.csv), [`result_epoch_3.csv`](model/phobert/result_epoch_3.csv), [`result_epoch_4.csv`](model/phobert/result_epoch_4.csv) lưu kết quả xếp hạng **100 nhân vật validation mỗi epoch** ở mức từng nhân vật. Tau-b, Rho và exact-match tổng hợp từ bốn CSV này nằm ở [bảng ranking bổ sung](#bổ-sung-kendalls-tau-b-spearmans-rho-và-exact-match-12112026); đây là validation nên không đưa vào cột test.
+Các [`result_epoch_1.csv`](model/phobert/result_epoch_1.csv), [`result_epoch_2.csv`](model/phobert/result_epoch_2.csv), [`result_epoch_3.csv`](model/phobert/result_epoch_3.csv), [`result_epoch_4.csv`](model/phobert/result_epoch_4.csv) lưu kết quả xếp hạng **100 nhân vật validation mỗi epoch** ở mức từng nhân vật. Tau-b, Rho và exact-match tổng hợp từ bốn CSV này nằm ở [bảng ranking bổ sung](#bổ-sung-kendalls-tau-b-spearmans-rho-và-exact-match-12112026); đây là validation nên không đưa vào cột test. Cột test lấy từ [mục so sánh trên cùng cặp test](#5-phobert-qwen-và-lstm-trên-cùng-cặp-test).
 
 ### LSTM toàn dữ liệu, 4 epoch
 
@@ -85,7 +86,7 @@ Validation gồm 509 cặp của 27 nhân vật, test gồm 512 cặp của 32 n
 
 ### 3.1 PhoBERT fine-tune
 
-Pipeline dùng `vinai/phobert-base` với classifier cặp văn bản, che số 3–4 chữ số trong nội dung, chia train/validation theo **nhân vật** (mặc định tỷ lệ 80/20), giới hạn tối đa 40 cặp mỗi nhân vật, 200.000 cặp train và 20.000 cặp validation trong CSV hiện có. Mỗi cặp dự đoán A trước B hay không; F1 lưu trong `trainer_state` là F1 lớp dương, không phải macro-F1. Checkpoint cuối ghi 4 epoch, bước 25.000; checkpoint được chọn theo F1 ở epoch 1. Nguồn: [`order_events.py`](model/phobert/order_events.py), [`pairs_train.csv`](model/phobert/pairs_train.csv), [`pairs_val.csv`](model/phobert/pairs_val.csv), [`checkpoint-25000/trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json). **Chưa xác minh được nguyên nhân sai khác** giữa báo cáo epoch và trainer state; không có metric test độc lập đã lưu cho lượt 4 epoch này.
+Pipeline dùng `vinai/phobert-base` với classifier cặp văn bản, che số 3–4 chữ số trong nội dung, chia train/validation theo **nhân vật** (mặc định tỷ lệ 80/20), giới hạn tối đa 40 cặp mỗi nhân vật, 200.000 cặp train và 20.000 cặp validation trong CSV hiện có. Mỗi cặp dự đoán A trước B hay không; F1 lưu trong `trainer_state` là F1 lớp dương, không phải macro-F1. Checkpoint cuối ghi 4 epoch, bước 25.000; checkpoint được chọn theo F1 ở epoch 1. Nguồn: [`order_events.py`](model/phobert/order_events.py), [`pairs_train.csv`](model/phobert/pairs_train.csv), [`pairs_val.csv`](model/phobert/pairs_val.csv), [`checkpoint-25000/trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json). Checkpoint hiện có tái tạo được số trong trainer state, không khớp báo cáo epoch. Điểm test nằm ở [mục 5](#5-phobert-qwen-và-lstm-trên-cùng-cặp-test).
 
 ### 3.2 LSTM
 
@@ -128,11 +129,45 @@ Cùng TinyLlama, LoRA rank 8, alpha 16, dropout 0,05 lên `q_proj`/`v_proj`; bas
 ## 4. Nhận xét so sánh
 
 - **Qwen fine-tune và LSTM holdout so trực tiếp được với nhau** vì dùng cùng 116.074 cặp test: Qwen fine-tune cao hơn về accuracy (0,74173 so với 0,69556) và tau-b (0,50600 so với 0,41028). Nguồn: [`test/metrics.json` Qwen fine-tune](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/test/metrics.json), [`test_metrics.json` LSTM holdout](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_metrics.json).
-- Tau-b 0,53586 của PhoBERT đo trên 100 nhân vật validation, và PhoBERT chỉ che số 3–4 chữ số trong khi Qwen/LSTM che mọi chữ số; con số này chưa cho thấy PhoBERT tốt hơn Qwen fine-tune. Nguồn: [`phobert_epoch_1_report100.json`](model/evaluations/ranking_metrics_20261112_01/phobert_epoch_1_report100.json), [`order_events.py`](model/phobert/order_events.py).
+- Tau-b 0,53586 của PhoBERT đo trên 100 nhân vật validation, và PhoBERT chỉ che số 3–4 chữ số trong khi Qwen/LSTM che mọi chữ số; con số này không dùng để so với Qwen fine-tune. So sánh trên cùng cặp test nằm ở [mục 5](#5-phobert-qwen-và-lstm-trên-cùng-cặp-test). Nguồn: [`phobert_epoch_1_report100.json`](model/evaluations/ranking_metrics_20261112_01/phobert_epoch_1_report100.json), [`order_events.py`](model/phobert/order_events.py).
 - Năm không vào prompt ở các run Qwen/Llama toàn dữ liệu; chúng dùng cặp khác năm của cùng nhân vật, che dấu thời gian trong văn bản và loại cặp cùng năm. Các run này đánh giá trên **cùng dữ liệu nguồn dùng để tạo cặp**, không phải holdout độc lập. Nguồn: [`data_info.json` Qwen zero-shot](model/qwen/zero_shot/runs/all_data_20261022_01/data_info.json), [`data_info.json` Llama few-shot](model/Llama/few_shot/runs/all_data_20261028_01/data_info.json).
 - Qwen fine-tune có **test tách theo nhân vật** nhưng chính sách làm sạch và số cặp khác các run prompt; PhoBERT cũng chia theo nhân vật nhưng chỉ dùng tối đa 20.000 cặp validation, LSTM toàn dữ liệu chỉ đo trên train, còn Llama fine-tune chỉ có 512 cặp test. Vì vậy không xếp hạng tất cả phương pháp theo một bảng điểm chung. Nguồn: [`manifest.json` Qwen fine-tune](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/data/manifest.json), [`order_events.py` PhoBERT](model/phobert/order_events.py), [`data_info.json` LSTM](model/LSTM/runs/all_data_4epochs_01/data_info.json).
 - Giữa các run prompt toàn dữ liệu, tỷ lệ nhãn không rõ khác lớn: Qwen zero-shot 10.150 `UNCERTAIN`, Qwen few-shot 418.846, Qwen CoT 630.799 lỗi parse, Llama few-shot 41.338 lỗi parse. Điều này ảnh hưởng trực tiếp metric tính trên **toàn bộ** cặp; cần đọc cùng `*_clear` và coverage khi đối chiếu. Nguồn: [`metrics.json` Qwen zero-shot](model/qwen/zero_shot/runs/all_data_20261022_01/metrics.json), [`metrics.json` Qwen few-shot](model/qwen/few_shot/runs/all_data_3shot_20261023_01/metrics.json), [`metrics.json` Qwen CoT](model/qwen/CoT/runs/all_data_20261023_01/metrics.json), [`metrics.json` Llama few-shot](model/Llama/few_shot/runs/all_data_20261028_01/metrics.json).
-- PhoBERT có hai bộ validation theo epoch không khớp và chưa xác minh được nguyên nhân; cần giải quyết sai khác nguồn trước khi dùng kết quả đó để so sánh định lượng. Nguồn: [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json).
+- PhoBERT có hai bộ validation theo epoch không khớp. Checkpoint hiện có tái tạo được `trainer_state.json`, nên không dùng `metrics_4epochs.json` để so sánh. Nguồn: [`metrics_4epochs.json`](model/phobert/metrics_4epochs.json), [`trainer_state.json`](model/phobert/order_model/checkpoint-25000/trainer_state.json), [`validation_check.json`](model/evaluations/phobert_clean_test_20261231_01/validation_check.json).
+
+## 5. PhoBERT, Qwen và LSTM trên cùng cặp test
+
+Chấm lại ngày 31/12/2026, **không train lại**. Tập test chung có 2.315 nhân vật; bỏ mọi nhân vật có câu xuất hiện trong dữ liệu train hoặc validation của PhoBERT, còn **1.173 nhân vật có cặp, 60.306 cặp**. PhoBERT được suy luận mới bằng checkpoint sẵn có; Qwen và LSTM dùng lại dự đoán đã lưu. Epoch được chọn bằng validation, không dùng điểm test.
+
+| Model | Epoch | Accuracy | Macro-F1 | Tau-b | Spearman Rho | Exact-match | Chọn làm best |
+|---|---:|---:|---:|---:|---:|---|---|
+| PhoBERT | 1 | 0,73626 | 0,73600 | 0,49573 | 0,60377 | 64/1.173 = 0,05456 | Có |
+| PhoBERT | 2 | 0,74031 | 0,74011 | 0,50265 | 0,61036 | 63/1.173 = 0,05371 | Không |
+| PhoBERT | 3 | 0,73384 | 0,73384 | 0,48864 | 0,59507 | 54/1.173 = 0,04604 | Không |
+| PhoBERT | 4 | 0,73578 | 0,73578 | 0,49469 | 0,60005 | 62/1.173 = 0,05286 | Không |
+| Qwen fine-tune LoRA | 1 | 0,74216 | 0,74190 | 0,50412 | 0,61242 | 62/1.173 = 0,05286 | Có |
+| Qwen fine-tune LoRA | 2 | 0,74558 | 0,74558 | 0,51010 | 0,61665 | 60/1.173 = 0,05115 | Không |
+| Qwen fine-tune LoRA | 3 | 0,74062 | 0,74056 | 0,49696 | 0,60487 | 50/1.173 = 0,04263 | Không |
+| Qwen fine-tune LoRA | 4 | 0,73794 | 0,73793 | 0,49018 | 0,59685 | 49/1.173 = 0,04177 | Không |
+| LSTM holdout | 1 | 0,67390 | 0,67390 | 0,36398 | 0,45671 | 42/1.173 = 0,03581 | Không |
+| LSTM holdout | 2 | 0,68867 | 0,68866 | 0,39629 | 0,49401 | 51/1.173 = 0,04348 | Không |
+| LSTM holdout | 3 | 0,69550 | 0,69549 | 0,41191 | 0,51021 | 55/1.173 = 0,04689 | Không |
+| LSTM holdout | 4 | 0,69836 | 0,69836 | 0,41007 | 0,51025 | 49/1.173 = 0,04177 | Có |
+| PhoBERT, che số kiểu gốc | 1 | 0,74503 | 0,74485 | 0,50945 | 0,61873 | 66/1.173 = 0,05627 | Có |
+| PhoBERT, che số kiểu gốc | 2 | 0,74875 | 0,74855 | 0,51375 | 0,62012 | 64/1.173 = 0,05456 | Không |
+| PhoBERT, che số kiểu gốc | 3 | 0,74291 | 0,74291 | 0,50703 | 0,61393 | 63/1.173 = 0,05371 | Không |
+| PhoBERT, che số kiểu gốc | 4 | 0,74357 | 0,74357 | 0,50665 | 0,61349 | 63/1.173 = 0,05371 | Không |
+
+Ba nhóm đầu nhận cùng nội dung đã che mọi chữ số. Nhóm cuối chỉ che số 3–4 chữ số như lúc train PhoBERT, nên còn thấy ngày, tháng, tuổi; nhóm này chỉ để xem ảnh hưởng của cách che.
+
+Ở epoch được chọn (khoảng tin cậy 95%, lấy mẫu lại theo nhân vật):
+
+- **PhoBERT so với Qwen:** accuracy chênh -0,6 điểm phần trăm (-1,1 đến -0,1); tau-b chênh -0,008 (-0,021 đến 0,005), chưa thấy khác biệt rõ.
+- **PhoBERT so với LSTM:** accuracy chênh +3,8 điểm phần trăm (3,1 đến 4,5); tau-b chênh +0,086 (0,071 đến 0,100).
+
+**Giới hạn:** PhoBERT chỉ train trên 200.000 cặp, còn Qwen và LSTM trên 553.823 cặp; PhoBERT cũng được train với cách che số khác. Vì vậy bảng này so các model đã có, không phải so kiến trúc trong cùng điều kiện train.
+
+Nguồn: [`metrics.json`](model/evaluations/phobert_clean_test_20261231_01/metrics.json), [`infer.py`](model/evaluations/phobert_clean_test_20261231_01/infer.py), [`score.py`](model/evaluations/phobert_clean_test_20261231_01/score.py), [`README.md`](model/evaluations/phobert_clean_test_20261231_01/README.md).
 
 <!-- LSTM_QWEN_TRAIN_TEST_20261105_START -->
 ## LSTM và Qwen: train/test
