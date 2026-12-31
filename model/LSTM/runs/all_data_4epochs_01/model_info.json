@@ -1,0 +1,8 @@
+{
+  "parameters": 3955906,
+  "vocabulary_size": 40000,
+  "classes": {
+    "0": "B_BEFORE_A",
+    "1": "A_BEFORE_B"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "epoch": 1,
+    "global_step": 4367,
+    "train_completion_loss": 0.13304176274937782,
+    "validation_completion_loss": 0.12604006685242744,
+    "selected_as_best": true,
+    "train_samples": 553823,
+    "validation_samples": 117282
+  },
+  {
+    "epoch": 2,
+    "global_step": 8733,
+    "train_completion_loss": 0.10893801989510787,
+    "validation_completion_loss": 0.12831235151698606,
+    "selected_as_best": false,
+    "train_samples": 553823,
+    "validation_samples": 117282
+  },
+  {
+    "epoch": 3,
+    "global_step": 13100,
+    "train_completion_loss": 0.0922962361169188,
+    "validation_completion_loss": 0.14398221539978612,
+    "selected_as_best": false,
+    "train_samples": 553823,
+    "validation_samples": 117282
+  },
+  {
+    "epoch": 4,
+    "global_step": 17468,
+    "train_completion_loss": 0.08201677011305386,
+    "validation_completion_loss": 0.15182586203403545,
+    "selected_as_best": false,
+    "train_samples": 553823,
+    "validation_samples": 117282
+  }
+]

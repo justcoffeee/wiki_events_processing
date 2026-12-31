@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "completed_epochs": 4,
+  "metric_scope": "train_only",
+  "model_sha256": "4e0c850b78e8fd653dcc53459cd2b0ec8c21411159ee35ea8e4eb10898979629",
+  "source_sha256_after": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "source_unchanged": true
+}

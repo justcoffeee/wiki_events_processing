@@ -1,0 +1,38 @@
+{
+  "split": "validation",
+  "scope": "Validation; used for checkpoint selection",
+  "processed": 117282,
+  "expected_pairs": 117282,
+  "persons": 2314,
+  "persons_with_pairs": 2312,
+  "pairwise_accuracy": 0.7421172899507171,
+  "macro_f1": 0.7418429874316084,
+  "confusion_matrix": [
+    [
+      45430,
+      13125
+    ],
+    [
+      17120,
+      41607
+    ]
+  ],
+  "class_order": [
+    "B_BEFORE_A",
+    "A_BEFORE_B"
+  ],
+  "invalid_predictions": 0,
+  "inference_errors": 0,
+  "uncertain": 0,
+  "coverage": 1.0,
+  "evaluated_persons": 2312,
+  "kendall_tau_b_mean": 0.5076451007676196,
+  "kendall_tau_comparable_mean": 0.5301131635595134,
+  "exact_match_count": 143,
+  "exact_match": 0.06185121107266436,
+  "decoding": "Binary constrained classification by total conditional log-likelihood of each label+EOS, no free generation/JSON/CoT",
+  "ranking": "Pair wins; seed-independent-of-year tie break; tau-b handles year ties; exact-match allows all same-year permutations",
+  "complete": true,
+  "completed_utc": "2026-10-25T09:41:31.206042+00:00",
+  "predictions_csv_sha256": "b9501ade82c9b4ff12afbe84c7bdc8bbfee900ff447b61ff48b2dcd86c97bd30"
+}

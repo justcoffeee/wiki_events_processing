@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "columns": [
+    "Nhân vật",
+    "Năm",
+    "Sự kiện",
+    "Score"
+  ],
+  "seed": 42,
+  "cleaning_counts": {
+    "source_rows": 160644,
+    "duplicate_person_year_masked_text_rows": 22,
+    "same_year_pairs_excluded": 74585,
+    "persons_without_eligible_pairs": 9,
+    "identical_masked_text_cross_year_pairs_excluded": 8
+  },
+  "n_events": 160622,
+  "n_persons": 15427,
+  "n_persons_with_pairs": 15418,
+  "n_pairs": 796766,
+  "pair_policy": "every unordered within-person different-year, distinguishable pair once; seeded independent A/B direction",
+  "year_usage": "eligibility check only before inference; gold labels constructed AFTER prediction",
+  "masking": "all Unicode decimal digits, decimals/dates/ages and Roman centuries -> <mask>",
+  "truncation": false,
+  "max_persons": null,
+  "max_events": null,
+  "max_pairs": null,
+  "metric_scope": "zero-shot inference on all source data; NOT an independent held-out test",
+  "source_row_definition": "CSV logical record number including header as record 1",
+  "schedule": "ascending masked character length for efficient padding; every pair retained"
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "lstm_all_data_v1",
+  "source": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "columns": [
+    "Nhân vật",
+    "Năm",
+    "Sự kiện",
+    "Score"
+  ],
+  "cleaning_counts": {
+    "source_rows": 160644,
+    "duplicate_person_year_masked_text_rows_removed": 22,
+    "same_year_unordered_pairs_excluded": 74585,
+    "persons_without_orderable_pairs": 9,
+    "identical_masked_text_cross_year_pairs_excluded": 8
+  },
+  "n_valid_events": 160622,
+  "n_events_participating_in_pairs": 160567,
+  "n_persons": 15427,
+  "n_persons_with_pairs": 15418,
+  "n_unordered_pairs": 796766,
+  "n_training_pairs": 1593532,
+  "label_counts": {
+    "B_BEFORE_A": 796766,
+    "A_BEFORE_B": 796766
+  },
+  "vocabulary_size": 40000,
+  "vocabulary_limit": 40000,
+  "token_count": 5505295,
+  "unknown_tokens": 33742,
+  "max_tokens_per_event": 386,
+  "mean_tokens_per_event": 34.27485026957702,
+  "split": "all_valid_data_train_only",
+  "max_persons": null,
+  "max_events": null,
+  "max_pairs": null,
+  "pair_policy": "all within-person different-year pairs with both orientations; exclude identical masked texts",
+  "year_usage": "labels and audit metadata only; never encoder/classifier input",
+  "artifacts": {
+    "prepared.npz": "ed19ce1f658f4d1c04938361109d487dc0cf2085f0d02f1d6f24753ee8fbf0d2",
+    "events.jsonl": "7a05dd08c360aece82b149547c0e88694f60dcdde07556f2af254fdfd01f827b",
+    "vocab.json": "fed5dbb4a82551ba52e1a2e3e3c7b0cfb62aa66c6548c1978f84c70b01165256",
+    "persons.json": "413d66a5708b9c778d9d367eb2db1038b11857653dfda56efeafbfcdc24a2d2c",
+    "tokenizer.json": "2a06c35d8aa297b48027fa9a930c601e5ab0ff6d541d150dd771e9963e1a8da7"
+  }
+}

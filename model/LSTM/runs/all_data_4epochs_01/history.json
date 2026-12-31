@@ -1,0 +1,102 @@
+[
+  {
+    "epoch": 1,
+    "optimization_loss": 0.6163318389776291,
+    "online_train_accuracy": 0.6474491883438801,
+    "online_train_macro_f1": 0.6474436691313048,
+    "train_loss": 0.5713481381357673,
+    "train_accuracy": 0.6927793103621389,
+    "train_macro_f1": 0.6927792690997248,
+    "n_training_pairs": 1593532,
+    "n_persons": 15418,
+    "optimizer_steps": 241,
+    "epoch_seconds": 16.918162899997697,
+    "train_measurement_seconds": 4.664932600000611,
+    "metric_scope": "train_only",
+    "train_confusion_matrix": [
+      [
+        551691,
+        245075
+      ],
+      [
+        244491,
+        552275
+      ]
+    ]
+  },
+  {
+    "epoch": 2,
+    "optimization_loss": 0.565041416199916,
+    "online_train_accuracy": 0.6982790430314546,
+    "online_train_macro_f1": 0.6982787044764249,
+    "train_loss": 0.5448702182711797,
+    "train_accuracy": 0.7199767560362766,
+    "train_macro_f1": 0.7199767035348907,
+    "n_training_pairs": 1593532,
+    "n_persons": 15418,
+    "optimizer_steps": 241,
+    "epoch_seconds": 16.013250899999548,
+    "train_measurement_seconds": 4.797240200001397,
+    "metric_scope": "train_only",
+    "train_confusion_matrix": [
+      [
+        573998,
+        222768
+      ],
+      [
+        223458,
+        573308
+      ]
+    ]
+  },
+  {
+    "epoch": 3,
+    "optimization_loss": 0.5398340250392318,
+    "online_train_accuracy": 0.7188208332182849,
+    "online_train_macro_f1": 0.7188207139138871,
+    "train_loss": 0.5133519233005773,
+    "train_accuracy": 0.7379161510405815,
+    "train_macro_f1": 0.7379153835196508,
+    "n_training_pairs": 1593532,
+    "n_persons": 15418,
+    "optimizer_steps": 241,
+    "epoch_seconds": 16.83957190000001,
+    "train_measurement_seconds": 4.862906099999236,
+    "metric_scope": "train_only",
+    "train_confusion_matrix": [
+      [
+        586583,
+        210183
+      ],
+      [
+        207456,
+        589310
+      ]
+    ]
+  },
+  {
+    "epoch": 4,
+    "optimization_loss": 0.5175490481766519,
+    "online_train_accuracy": 0.7359394100651885,
+    "online_train_macro_f1": 0.7359393941674426,
+    "train_loss": 0.49286181404930995,
+    "train_accuracy": 0.7561812376532131,
+    "train_macro_f1": 0.7561792751153058,
+    "n_training_pairs": 1593532,
+    "n_persons": 15418,
+    "optimizer_steps": 241,
+    "epoch_seconds": 16.133355800000572,
+    "train_measurement_seconds": 4.488987500000803,
+    "metric_scope": "train_only",
+    "train_confusion_matrix": [
+      [
+        600239,
+        196527
+      ],
+      [
+        192006,
+        604760
+      ]
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "data": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_path": "C:\\Code\\wiki_events_processing\\model\\qwen\\runs\\qwen05b_zero_shot_smoke_02\\cache\\models--Qwen--Qwen2.5-0.5B-Instruct\\snapshots\\7ae557604adf67be50417f59c2c2f167def9a775",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 42,
+  "batch_size": 128,
+  "dtype": "bfloat16",
+  "max_input_tokens": 4096,
+  "created_utc": "2026-10-22T17:42:06.639855+00:00",
+  "created_timezone": "Asia/Saigon",
+  "method": "few-shot",
+  "fine_tune": false,
+  "few_shot_examples": 3,
+  "chain_of_thought": false,
+  "decode": "greedy constrained to three exact label strings; first-token distinct trie shortcut",
+  "schema_version": "qwen_few_shot_all_v1",
+  "metric_scope": "all-source-data inference; NOT independent holdout",
+  "examples_sha256": "0fb3bfe6ff5c48899d5fe816b02af966778e19079a04696093334c6301b43784"
+}
