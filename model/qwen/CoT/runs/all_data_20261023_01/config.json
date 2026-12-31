@@ -1,0 +1,20 @@
+{
+  "data": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_path": "C:\\Code\\wiki_events_processing\\model\\qwen\\runs\\qwen05b_zero_shot_smoke_02\\cache\\models--Qwen--Qwen2.5-0.5B-Instruct\\snapshots\\7ae557604adf67be50417f59c2c2f167def9a775",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 42,
+  "batch_size": 256,
+  "dtype": "bfloat16",
+  "max_input_tokens": 4096,
+  "created_utc": "2026-10-23T05:14:46.471539+00:00",
+  "created_timezone": "Asia/Saigon",
+  "method": "CoT zero-shot",
+  "fine_tune": false,
+  "few_shot_examples": 0,
+  "chain_of_thought": true,
+  "max_new_tokens": 96,
+  "decode": "free greedy JSON generation; brief evidence then label; no grammar constraint or label imputation",
+  "schema_version": "qwen_cot_json_all_v1",
+  "metric_scope": "all-source-data inference; NOT independent holdout"
+}

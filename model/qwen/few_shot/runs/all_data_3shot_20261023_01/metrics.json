@@ -1,0 +1,41 @@
+{
+  "processed": 796766,
+  "uncertain": 418846,
+  "model_uncertain": 418846,
+  "invalid": 0,
+  "context_overflows": 0,
+  "errors": 0,
+  "complete": true,
+  "n_expected_pairs": 796766,
+  "n_clear_predictions": 377920,
+  "pairwise_accuracy_clear": 0.4777704276037257,
+  "macro_f1_clear": 0.34276966245167306,
+  "coverage_clear": 0.4743174282035127,
+  "pairwise_accuracy_all": 0.2266148404926917,
+  "macro_f1_all": 0.2409887387515646,
+  "confusion_matrix_clear": [
+    [
+      175920,
+      5117
+    ],
+    [
+      192244,
+      4639
+    ]
+  ],
+  "class_order": [
+    "B_BEFORE_A",
+    "A_BEFORE_B"
+  ],
+  "n_source_persons": 15427,
+  "n_evaluated_persons": 15418,
+  "kendall_tau_b_mean": -0.0008527329318337412,
+  "kendall_tau_comparable_mean": 0.0014840979190771468,
+  "exact_match": 0.007004799584900766,
+  "exact_match_count": 108,
+  "persons_with_uncertain_pairs": 15303,
+  "metric_scope": "few-shot inference on all source data; NOT an independent held-out test",
+  "ranking": "hard pair wins; uncertain=0.5 each; seeded tie-break independent of years",
+  "ties": "same-year pairs excluded from pair metrics; tau-b includes gold ties; exact-match allows arbitrary within-year order",
+  "exported_prediction_rows": 796766
+}

@@ -1,0 +1,25 @@
+{
+  "epoch": 3,
+  "optimization_loss": 0.5398340250392318,
+  "online_train_accuracy": 0.7188208332182849,
+  "online_train_macro_f1": 0.7188207139138871,
+  "train_loss": 0.5133519233005773,
+  "train_accuracy": 0.7379161510405815,
+  "train_macro_f1": 0.7379153835196508,
+  "n_training_pairs": 1593532,
+  "n_persons": 15418,
+  "optimizer_steps": 241,
+  "epoch_seconds": 16.83957190000001,
+  "train_measurement_seconds": 4.862906099999236,
+  "metric_scope": "train_only",
+  "train_confusion_matrix": [
+    [
+      586583,
+      210183
+    ],
+    [
+      207456,
+      589310
+    ]
+  ]
+}

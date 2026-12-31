@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-10-23T21:19:16.854760+00:00",
+  "source": "C:\\Code\\wiki_events_processing\\data process\\data_ai.csv",
+  "source_sha256": "36e007722b843c7269c4f0c05b34b11aefd12fec97e81815072cc178e923c25e",
+  "columns": [
+    "Nhân vật",
+    "Năm",
+    "Sự kiện",
+    "Score"
+  ],
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "cleaning_counts": {
+    "source_rows": 160644,
+    "duplicate_person_year_masked_text": 22,
+    "identical_masked_text_across_people": 1160,
+    "conflicting_year_for_identical_masked_text": 14
+  },
+  "splits": {
+    "train": {
+      "persons": 10798,
+      "persons_with_pairs": 10789,
+      "events": 111897,
+      "pairs": 553823,
+      "labels": {
+        "B_BEFORE_A": 276652,
+        "A_BEFORE_B": 277171
+      },
+      "same_year_pairs_excluded": 52315
+    },
+    "validation": {
+      "persons": 2314,
+      "persons_with_pairs": 2312,
+      "events": 23875,
+      "pairs": 117282,
+      "labels": {
+        "B_BEFORE_A": 58555,
+        "A_BEFORE_B": 58727
+      },
+      "same_year_pairs_excluded": 10901
+    },
+    "test": {
+      "persons": 2315,
+      "persons_with_pairs": 2313,
+      "events": 23676,
+      "pairs": 116074,
+      "labels": {
+        "B_BEFORE_A": 57953,
+        "A_BEFORE_B": 58121
+      },
+      "same_year_pairs_excluded": 10587
+    }
+  },
+  "total_pairs": 787179,
+  "masking": "Reuse read-only zero_shot/storage.py mask_time: all digits/decimals and Roman centuries",
+  "rows_policy": "Drop invalid rows, exact masked duplicates, all identical masked text shared across people, all ambiguous identical text with conflicting years within a person",
+  "same_year_policy": "Keep events; exclude same-year pairs; tau-b retains year ties",
+  "pair_policy": "Every eligible unordered within-person pair once; seeded A/B orientation independent of year; no caps",
+  "split_policy": "Seeded shuffle of sorted people; train floor(70%), validation floor(15%), test remainder",
+  "class_balance": "Independent seeded A/B direction; report actual per-split counts, no oversampling",
+  "input_contract": "Only masked event text A/B; years used only for labels and ranking evaluation; no demos or CoT",
+  "artifacts": {
+    "dataset.sqlite3": "3ad46f52fc825790968f03f4bb561ae4f8c6cd50a5840f30bf29b8602f7c30fc",
+    "excluded_rows.csv": "74687cd3e296e1750823ab36fad9dbab90240263ce2a9b4f32d8073be3be7661",
+    "person_splits.jsonl": "3770b540c8bd4c54f304b4ded7914c0eb56e8f1989ed7112b433bc1ee3972b1c"
+  }
+}

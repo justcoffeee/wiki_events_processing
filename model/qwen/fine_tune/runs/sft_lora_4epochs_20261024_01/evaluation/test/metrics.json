@@ -1,0 +1,38 @@
+{
+  "split": "test",
+  "scope": "Person-disjoint held-out test",
+  "processed": 116074,
+  "expected_pairs": 116074,
+  "persons": 2315,
+  "persons_with_pairs": 2313,
+  "pairwise_accuracy": 0.7417337215913986,
+  "macro_f1": 0.741446013527903,
+  "confusion_matrix": [
+    [
+      44984,
+      12969
+    ],
+    [
+      17009,
+      41112
+    ]
+  ],
+  "class_order": [
+    "B_BEFORE_A",
+    "A_BEFORE_B"
+  ],
+  "invalid_predictions": 0,
+  "inference_errors": 0,
+  "uncertain": 0,
+  "coverage": 1.0,
+  "evaluated_persons": 2313,
+  "kendall_tau_b_mean": 0.5059990608734898,
+  "kendall_tau_comparable_mean": 0.5289243365131243,
+  "exact_match_count": 133,
+  "exact_match": 0.057501080847384346,
+  "decoding": "Binary constrained classification by total conditional log-likelihood of each label+EOS, no free generation/JSON/CoT",
+  "ranking": "Pair wins; seed-independent-of-year tie break; tau-b handles year ties; exact-match allows all same-year permutations",
+  "complete": true,
+  "completed_utc": "2026-10-25T10:14:42.932279+00:00",
+  "predictions_csv_sha256": "e5a685a55ae57825d89dc2ea7903d4d7b093c4a3b9f8a12967793647cc1e9236"
+}

@@ -1,0 +1,7 @@
+{
+  "completed_utc": "2026-10-25T10:15:46.987371+00:00",
+  "epochs": 4,
+  "evaluation_complete": true,
+  "audit_passed": true,
+  "best_adapter": "C:\\Code\\wiki_events_processing\\model\\qwen\\fine_tune\\runs\\sft_lora_4epochs_20261024_01\\checkpoints\\epoch_1\\adapter"
+}
