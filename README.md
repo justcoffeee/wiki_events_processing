@@ -64,18 +64,40 @@ Full tables, per-epoch numbers and caveats are in [`result.md`](result.md).
 | TinyLlama-1.1B | zero-shot | all pairs, no training | 0.499 | 0.333 | 0.033 |
 | TinyLlama-1.1B | 3-shot | all pairs, no training | 0.470 | 0.411 | 0.016 |
 
-**Same test pairs.** The three trained models scored on 60,306 pairs from 1,173 people that
+**Same test pairs.** The trained models and simple baselines scored on 60,306 pairs from 1,173 people that
 none of them saw in training, with every digit masked:
 
 | Model | Epoch (chosen on validation) | Pairwise acc. | Macro-F1 | Kendall tau-b | Exact match |
 |---|---:|---:|---:|---:|---:|
 | Qwen2.5-0.5B + LoRA | 1 | 0.742 | 0.742 | 0.504 | 62 / 1,173 |
 | PhoBERT-base | 1 | 0.736 | 0.736 | 0.496 | 64 / 1,173 |
+| TF-IDF + logistic regression | – | 0.715 | 0.715 | 0.447 | 61 / 1,173 |
 | BiLSTM | 4 | 0.698 | 0.698 | 0.410 | 49 / 1,173 |
+| Keyword rule | – | 0.567 | 0.567 | 0.167 | 11 / 1,173 |
+| Coin flip | – | 0.500 | 0.500 | 0.025 | 10 / 1,173 |
 
 PhoBERT is 0.6 points behind Qwen in accuracy (95% interval 0.1 to 1.1), with no clear difference
 in tau-b, and well ahead of the BiLSTM. PhoBERT was trained on 200K pairs, the other two on
 554K, so this compares the saved models, not the architectures.
+
+**Simple baselines.** TF-IDF + logistic regression, trained on the same 554K pairs, **beats the
+BiLSTM**: 0.712 against 0.696 on all 116K test pairs (95% interval of the gap 1.3 to 2.0 points).
+Qwen + LoRA is 3.0 points above TF-IDF (2.6 to 3.4), so much of the score comes from word cues such
+as "born" or "died". The keyword rule and the coin flip mark the floor.
+
+**Accuracy by years between the two events** (all 116K test pairs). Events close in time are hard
+for every model:
+
+| Model | 1 year | 2–3 | 4–10 | 11–30 | 31+ |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-0.5B + LoRA | 0.608 | 0.675 | 0.746 | 0.821 | 0.855 |
+| TF-IDF + logistic regression | 0.593 | 0.659 | 0.719 | 0.776 | 0.806 |
+| BiLSTM | 0.588 | 0.643 | 0.700 | 0.759 | 0.784 |
+
+**Asking in both orders.** When the two events are swapped, Qwen contradicts itself on 11.8% of
+pairs, PhoBERT on 9.3% and the BiLSTM on 1.1%. Averaging both orders, with no extra training, lifts
+Qwen from 0.742 to 0.748 and PhoBERT from 0.736 to 0.740, and leaves the BiLSTM unchanged. It
+doubles the inference cost. Details: [`baselines_swap_20261231_01`](model/evaluations/baselines_swap_20261231_01/README.md).
 
 Notes:
 - Zero-shot and few-shot runs score `UNCERTAIN` answers and parse failures as wrong, so

@@ -10,6 +10,7 @@ Báo cáo này chỉ ghi các kết quả đã lưu trong repo. Nguồn dữ li�
 | PhoBERT trên test chưa từng thấy | Cùng checkpoint, epoch 1 chọn bằng validation; che mọi chữ số | **Test tách theo nhân vật**: phần test chung không có câu nào trong train/validation của PhoBERT | 60.306 (1.173 nhân vật) | Test accuracy **0,73626**; macro-F1 **0,73600**; tau-b **0,49573**; exact-match **64/1.173 = 0,05456** | Classifier nhị phân | [`metrics.json`](model/evaluations/phobert_clean_test_20261231_01/metrics.json), [`clean_people.json`](model/evaluations/phobert_clean_test_20261231_01/clean_people.json) |
 | LSTM toàn dữ liệu, 4 epoch | BiLSTM cặp sự kiện, 3.955.906 tham số | **Train only**, không có validation/test | 1.593.532 cặp có hướng, tương ứng 796.766 cặp không thứ tự | Epoch 4 train accuracy **0,75618**, train macro-F1 **0,75618**; không phải metric tổng quát hóa | Không áp dụng parse; không lưu số `UNCERTAIN` | [`history.json`](model/LSTM/runs/all_data_4epochs_01/history.json), [`data_info.json`](model/LSTM/runs/all_data_4epochs_01/data_info.json) |
 | LSTM holdout, 4 epoch | Cùng kiến trúc BiLSTM, từ vựng chỉ lấy từ train | **Test holdout theo nhân vật**, cùng split với Qwen fine-tune; chọn checkpoint bằng validation | 116.074 test; 117.282 validation | Test accuracy **0,69556**; macro-F1 **0,69556**; tau-b **0,41028**; exact-match **98/2.313 = 0,04237** | 0 nhãn lỗi; 0 `UNCERTAIN` | [`test_metrics.json`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_metrics.json), [`history.json`](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/history.json) |
+| TF-IDF + hồi quy logistic | Baseline từ ngữ, 129.068 đặc trưng, không dùng mạng nơ-ron | **Test holdout theo nhân vật**, cùng split với Qwen fine-tune và LSTM holdout | 116.074 test; 117.282 validation | Test accuracy **0,71200**; macro-F1 **0,71200**; tau-b **0,44514**; exact-match **119/2.313 = 0,05145** | Classifier nhị phân | [`metrics.json`](model/evaluations/baselines_swap_20261231_01/metrics.json), [`baselines_info.json`](model/evaluations/baselines_swap_20261231_01/baselines_info.json) |
 | Qwen zero-shot | `Qwen/Qwen2.5-0.5B-Instruct` | Suy luận toàn dữ liệu, không có holdout | 796.766 | Accuracy toàn bộ **0,49255**; macro-F1 **0,34249**; tau-b **0,03082**; exact-match **88/15.418 = 0,00571** | 0 parse lỗi; 10.150 `UNCERTAIN` | [`metrics.json`](model/qwen/zero_shot/runs/all_data_20261022_01/metrics.json) |
 | Qwen few-shot | Cùng Qwen, 3 ví dụ tổng hợp cố định | Suy luận toàn dữ liệu, không có holdout | 796.766 | Accuracy toàn bộ **0,22661**; macro-F1 **0,24099**; tau-b **-0,00085**; exact-match **108/15.418 = 0,00700** | 0 parse lỗi; 418.846 `UNCERTAIN` | [`metrics.json`](model/qwen/few_shot/runs/all_data_3shot_20261023_01/metrics.json), [`examples.json`](model/qwen/few_shot/runs/all_data_3shot_20261023_01/examples.json) |
 | Qwen CoT zero-shot | Cùng Qwen, JSON có câu giải thích ngắn | Suy luận toàn dữ liệu, không có holdout | 796.766 | Accuracy toàn bộ **0,01542**; macro-F1 **0,02924**; tau/exact-match **không tính được** | 630.799 parse lỗi; 140.761 `UNCERTAIN` | [`metrics.json`](model/qwen/CoT/runs/all_data_20261023_01/metrics.json), [`prompt.json`](model/qwen/CoT/runs/all_data_20261023_01/prompt.json) |
@@ -129,6 +130,7 @@ Cùng TinyLlama, LoRA rank 8, alpha 16, dropout 0,05 lên `q_proj`/`v_proj`; bas
 ## 4. Nhận xét so sánh
 
 - **Qwen fine-tune và LSTM holdout so trực tiếp được với nhau** vì dùng cùng 116.074 cặp test: Qwen fine-tune cao hơn về accuracy (0,74173 so với 0,69556) và tau-b (0,50600 so với 0,41028). Nguồn: [`test/metrics.json` Qwen fine-tune](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/test/metrics.json), [`test_metrics.json` LSTM holdout](model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_metrics.json).
+- **Baseline TF-IDF cao hơn LSTM holdout** trên cùng 116.074 cặp test (accuracy 0,71200 so với 0,69556) và thấp hơn Qwen fine-tune 3,0 điểm phần trăm. Chi tiết ở [mục 6](#6-baseline-đơn-giản-khoảng-cách-năm-và-hỏi-hai-chiều).
 - Tau-b 0,53586 của PhoBERT đo trên 100 nhân vật validation, và PhoBERT chỉ che số 3–4 chữ số trong khi Qwen/LSTM che mọi chữ số; con số này không dùng để so với Qwen fine-tune. So sánh trên cùng cặp test nằm ở [mục 5](#5-phobert-qwen-và-lstm-trên-cùng-cặp-test). Nguồn: [`phobert_epoch_1_report100.json`](model/evaluations/ranking_metrics_20261112_01/phobert_epoch_1_report100.json), [`order_events.py`](model/phobert/order_events.py).
 - Năm không vào prompt ở các run Qwen/Llama toàn dữ liệu; chúng dùng cặp khác năm của cùng nhân vật, che dấu thời gian trong văn bản và loại cặp cùng năm. Các run này đánh giá trên **cùng dữ liệu nguồn dùng để tạo cặp**, không phải holdout độc lập. Nguồn: [`data_info.json` Qwen zero-shot](model/qwen/zero_shot/runs/all_data_20261022_01/data_info.json), [`data_info.json` Llama few-shot](model/Llama/few_shot/runs/all_data_20261028_01/data_info.json).
 - Qwen fine-tune có **test tách theo nhân vật** nhưng chính sách làm sạch và số cặp khác các run prompt; PhoBERT cũng chia theo nhân vật nhưng chỉ dùng tối đa 20.000 cặp validation, LSTM toàn dữ liệu chỉ đo trên train, còn Llama fine-tune chỉ có 512 cặp test. Vì vậy không xếp hạng tất cả phương pháp theo một bảng điểm chung. Nguồn: [`manifest.json` Qwen fine-tune](model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/data/manifest.json), [`order_events.py` PhoBERT](model/phobert/order_events.py), [`data_info.json` LSTM](model/LSTM/runs/all_data_4epochs_01/data_info.json).
@@ -168,6 +170,90 @@ Ba nhóm đầu nhận cùng nội dung đã che mọi chữ số. Nhóm cuối 
 **Giới hạn:** PhoBERT chỉ train trên 200.000 cặp, còn Qwen và LSTM trên 553.823 cặp; PhoBERT cũng được train với cách che số khác. Vì vậy bảng này so các model đã có, không phải so kiến trúc trong cùng điều kiện train.
 
 Nguồn: [`metrics.json`](model/evaluations/phobert_clean_test_20261231_01/metrics.json), [`infer.py`](model/evaluations/phobert_clean_test_20261231_01/infer.py), [`score.py`](model/evaluations/phobert_clean_test_20261231_01/score.py), [`README.md`](model/evaluations/phobert_clean_test_20261231_01/README.md).
+
+## 6. Baseline đơn giản, khoảng cách năm và hỏi hai chiều
+
+Chạy ngày 31/12/2026, **không train lại model lớn**. Các model dùng epoch đã chọn bằng validation: Qwen epoch 1, LSTM epoch 4, PhoBERT epoch 1. PhoBERT chỉ được chấm trên 60.306 cặp của 1.173 nhân vật chưa từng thấy (xem [mục 5](#5-phobert-qwen-và-lstm-trên-cùng-cặp-test)).
+
+### 6.1 Baseline đơn giản
+
+- **Tung đồng xu:** đoán ngẫu nhiên, seed cố định.
+- **Luật từ khóa:** từ như "sinh ra", "tốt nghiệp" là sớm; "qua đời", "giải nghệ" là muộn. Luật viết tay một lần, không chỉnh theo điểm. Chỉ 45,0% cặp có tín hiệu, còn lại tung đồng xu.
+- **TF-IDF + hồi quy logistic:** train trên cùng 553.823 cặp train với Qwen và LSTM; độ phạt C = 0,1 chọn bằng validation.
+
+Toàn bộ 116.074 cặp test, 2.313 nhân vật:
+
+| Model | Accuracy | Macro-F1 | Tau-b | Spearman Rho | Exact-match |
+|---|---:|---:|---:|---:|---|
+| Qwen fine-tune LoRA | 0,74173 | 0,74145 | 0,50600 | 0,61264 | 133/2.313 = 0,05750 |
+| TF-IDF + hồi quy logistic | 0,71200 | 0,71200 | 0,44514 | 0,54886 | 119/2.313 = 0,05145 |
+| LSTM holdout | 0,69556 | 0,69556 | 0,41028 | 0,50953 | 98/2.313 = 0,04237 |
+| Luật từ khóa | 0,56941 | 0,56941 | 0,17636 | 0,22636 | 27/2.313 = 0,01167 |
+| Tung đồng xu | 0,49943 | 0,49943 | 0,02811 | 0,03550 | 24/2.313 = 0,01038 |
+
+Trên 60.306 cặp của người PhoBERT chưa từng thấy:
+
+| Model | Accuracy | Macro-F1 | Tau-b | Spearman Rho | Exact-match |
+|---|---:|---:|---:|---:|---|
+| Qwen fine-tune LoRA | 0,74216 | 0,74190 | 0,50412 | 0,61242 | 62/1.173 = 0,05286 |
+| PhoBERT | 0,73626 | 0,73600 | 0,49573 | 0,60377 | 64/1.173 = 0,05456 |
+| TF-IDF + hồi quy logistic | 0,71497 | 0,71497 | 0,44735 | 0,55168 | 61/1.173 = 0,05200 |
+| LSTM holdout | 0,69836 | 0,69836 | 0,41007 | 0,51025 | 49/1.173 = 0,04177 |
+| Luật từ khóa | 0,56684 | 0,56684 | 0,16701 | 0,21352 | 11/1.173 = 0,00938 |
+| Tung đồng xu | 0,49960 | 0,49960 | 0,02465 | 0,03266 | 10/1.173 = 0,00853 |
+
+Chênh lệch, kèm khoảng tin cậy 95% khi lấy mẫu lại theo nhân vật:
+
+- **TF-IDF cao hơn LSTM:** accuracy +1,6 điểm phần trăm (1,3 đến 2,0); tau-b +0,035 (0,026 đến 0,043).
+- **Qwen cao hơn TF-IDF:** accuracy +3,0 điểm phần trăm (2,6 đến 3,4); tau-b +0,061 (0,051 đến 0,071).
+- **PhoBERT cao hơn TF-IDF:** accuracy +2,1 điểm phần trăm (1,6 đến 2,7); tau-b +0,048 (0,035 đến 0,062).
+
+Vậy phần lớn điểm số đạt được chỉ nhờ dấu hiệu từ ngữ; Qwen và PhoBERT có thêm một phần, còn LSTM thì không vượt được baseline này.
+
+### 6.2 Accuracy theo khoảng cách năm giữa hai sự kiện
+
+Toàn bộ 116.074 cặp test:
+
+| Model | 1 năm | 2–3 năm | 4–10 năm | 11–30 năm | Từ 31 năm |
+|---|---:|---:|---:|---:|---:|
+| *Số cặp* | 16.081 | 23.167 | 37.631 | 26.963 | 12.232 |
+| Qwen fine-tune LoRA | 0,60830 | 0,67501 | 0,74587 | 0,82150 | 0,85497 |
+| TF-IDF + hồi quy logistic | 0,59325 | 0,65874 | 0,71885 | 0,77625 | 0,80633 |
+| LSTM holdout | 0,58777 | 0,64272 | 0,70025 | 0,75878 | 0,78360 |
+| Luật từ khóa | 0,51695 | 0,53801 | 0,56408 | 0,60309 | 0,64004 |
+
+Trên 60.306 cặp của người PhoBERT chưa từng thấy:
+
+| Model | 1 năm | 2–3 năm | 4–10 năm | 11–30 năm | Từ 31 năm |
+|---|---:|---:|---:|---:|---:|
+| *Số cặp* | 7.889 | 11.574 | 19.657 | 14.527 | 6.659 |
+| Qwen fine-tune LoRA | 0,60591 | 0,66580 | 0,74370 | 0,82357 | 0,85418 |
+| PhoBERT | 0,59589 | 0,65872 | 0,73434 | 0,81958 | 0,86124 |
+| TF-IDF + hồi quy logistic | 0,59095 | 0,65440 | 0,71649 | 0,78908 | 0,80102 |
+| LSTM holdout | 0,58689 | 0,64463 | 0,69583 | 0,76747 | 0,78045 |
+
+Hai sự kiện càng gần nhau càng khó: với cặp cách nhau 1 năm, các model đã train chỉ đạt khoảng 0,59–0,61.
+
+### 6.3 Hỏi hai chiều (A, B) và (B, A)
+
+Model "tự mâu thuẫn" khi hai câu trả lời không thể cùng đúng. Cột "hai chiều" lấy trung bình xác suất của hai lượt hỏi.
+
+| Model | Số cặp | Tự mâu thuẫn | Accuracy một chiều | Accuracy hai chiều | Tau-b một chiều | Tau-b hai chiều |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen fine-tune LoRA | 116.074 | 11,8% | 0,74173 | 0,74820 | 0,50600 | 0,51419 |
+| LSTM holdout | 116.074 | 1,1% | 0,69556 | 0,69592 | 0,41028 | 0,40971 |
+| Qwen fine-tune LoRA | 60.306 | 11,8% | 0,74216 | 0,74812 | 0,50412 | 0,51165 |
+| PhoBERT | 60.306 | 9,3% | 0,73626 | 0,74047 | 0,49573 | 0,49686 |
+| LSTM holdout | 60.306 | 1,1% | 0,69836 | 0,69908 | 0,41007 | 0,41020 |
+
+- **Qwen** tăng 0,6 điểm phần trăm accuracy (0,5 đến 0,8) và 0,008 tau-b (0,004 đến 0,012) trên 116.074 cặp.
+- **PhoBERT** tăng 0,4 điểm phần trăm accuracy (0,3 đến 0,6); tau-b chưa thấy khác biệt rõ.
+- **LSTM** gần như không đổi.
+- Khi cả hai cùng hỏi hai chiều, PhoBERT thấp hơn Qwen 0,8 điểm phần trăm accuracy (0,2 đến 1,3) và 0,015 tau-b (0,002 đến 0,028).
+
+Hỏi hai chiều không cần train thêm nhưng tốn gấp đôi thời gian suy luận. Các bảng ở mục 1, 2 và 5 vẫn là điểm hỏi một chiều.
+
+Nguồn: [`metrics.json`](model/evaluations/baselines_swap_20261231_01/metrics.json), [`baselines_info.json`](model/evaluations/baselines_swap_20261231_01/baselines_info.json), [`baselines.py`](model/evaluations/baselines_swap_20261231_01/baselines.py), [`swap.py`](model/evaluations/baselines_swap_20261231_01/swap.py), [`analyze.py`](model/evaluations/baselines_swap_20261231_01/analyze.py), [`README.md`](model/evaluations/baselines_swap_20261231_01/README.md).
 
 <!-- LSTM_QWEN_TRAIN_TEST_20261105_START -->
 ## LSTM và Qwen: train/test
