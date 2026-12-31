@@ -64,6 +64,19 @@ Full tables, per-epoch numbers and caveats are in [`result.md`](result.md).
 | TinyLlama-1.1B | zero-shot | all pairs, no training | 0.499 | 0.333 | 0.033 |
 | TinyLlama-1.1B | 3-shot | all pairs, no training | 0.470 | 0.411 | 0.016 |
 
+**Same test pairs.** The three trained models scored on 60,306 pairs from 1,173 people that
+none of them saw in training, with every digit masked:
+
+| Model | Epoch (chosen on validation) | Pairwise acc. | Macro-F1 | Kendall tau-b | Exact match |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-0.5B + LoRA | 1 | 0.742 | 0.742 | 0.504 | 62 / 1,173 |
+| PhoBERT-base | 1 | 0.736 | 0.736 | 0.496 | 64 / 1,173 |
+| BiLSTM | 4 | 0.698 | 0.698 | 0.410 | 49 / 1,173 |
+
+PhoBERT is 0.6 points behind Qwen in accuracy (95% interval 0.1 to 1.1), with no clear difference
+in tau-b, and well ahead of the BiLSTM. PhoBERT was trained on 200K pairs, the other two on
+554K, so this compares the saved models, not the architectures.
+
 Notes:
 - Zero-shot and few-shot runs score `UNCERTAIN` answers and parse failures as wrong, so
   they mostly show that sub-1B models can't do this task without training.
@@ -78,11 +91,11 @@ Notes:
   directly with the 116K-pair rows.
 - PhoBERT's tau-b comes from a sample of 100 validation people, not the 20K pairs behind
   its accuracy. PhoBERT also masks only 3–4 digit numbers, so days, months and ages stay
-  visible, while the Qwen and BiLSTM runs mask every digit. Its 0.536 therefore doesn't
-  show that it beats Qwen + LoRA.
+  visible, while the Qwen and BiLSTM runs mask every digit. To compare PhoBERT with the
+  other models, use the same-pairs table instead.
 - Splits and metric definitions differ between runs, so rows are not a strictly fair
-  comparison. Only Qwen + LoRA and the BiLSTM share the same test set. The PhoBERT score
-  is on validation people, also used to pick its checkpoint, not on a separate test set.
+  comparison. In the first table, only Qwen + LoRA and the BiLSTM share the same test set;
+  the PhoBERT row is on validation people, also used to pick its checkpoint.
 
 ## Repository contents
 

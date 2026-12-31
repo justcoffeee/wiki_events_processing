@@ -1,0 +1,22 @@
+{
+  "1": {
+    "pairs": 20000,
+    "reproduced_accuracy": 0.74885,
+    "trainer_state_accuracy": 0.74885
+  },
+  "2": {
+    "pairs": 20000,
+    "reproduced_accuracy": 0.7442,
+    "trainer_state_accuracy": 0.7441
+  },
+  "3": {
+    "pairs": 20000,
+    "reproduced_accuracy": 0.7402,
+    "trainer_state_accuracy": 0.74045
+  },
+  "4": {
+    "pairs": 20000,
+    "reproduced_accuracy": 0.7394,
+    "trainer_state_accuracy": 0.73955
+  }
+}

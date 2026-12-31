@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "model": "phobert",
+      "epoch": 1,
+      "selected_on_validation": true,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7362617318343117,
+      "macro_f1": 0.7360032551788804,
+      "kendall_tau_b": 0.4957265975848648,
+      "spearman_rho": 0.6037657996978495,
+      "exact_match_count": 64,
+      "exact_match": 0.05456095481670929,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_1_all_digits_predictions.csv"
+    },
+    {
+      "model": "phobert_native_mask",
+      "epoch": 1,
+      "selected_on_validation": true,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7450336616588731,
+      "macro_f1": 0.7448454224398989,
+      "kendall_tau_b": 0.509449787910878,
+      "spearman_rho": 0.6187345626387203,
+      "exact_match_count": 66,
+      "exact_match": 0.056265984654731455,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_1_native_mask_predictions.csv"
+    },
+    {
+      "model": "qwen_lora",
+      "epoch": 1,
+      "selected_on_validation": true,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7421649587105761,
+      "macro_f1": 0.7418959256101586,
+      "kendall_tau_b": 0.5041173246177656,
+      "spearman_rho": 0.6124238097417133,
+      "exact_match_count": 62,
+      "exact_match": 0.05285592497868713,
+      "predictions": "model/qwen/fine_tune/runs/sft_lora_4epochs_20261024_01/evaluation/test/predictions.csv"
+    },
+    {
+      "model": "lstm",
+      "epoch": 1,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.6738964613802938,
+      "macro_f1": 0.6738964599456159,
+      "kendall_tau_b": 0.3639758778925952,
+      "spearman_rho": 0.45670608917771005,
+      "exact_match_count": 42,
+      "exact_match": 0.03580562659846547,
+      "predictions": "model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_1_test_predictions.csv"
+    },
+    {
+      "model": "phobert",
+      "epoch": 2,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7403077637382681,
+      "macro_f1": 0.7401053478828079,
+      "kendall_tau_b": 0.5026477452938873,
+      "spearman_rho": 0.610362884196579,
+      "exact_match_count": 63,
+      "exact_match": 0.05370843989769821,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_2_all_digits_predictions.csv"
+    },
+    {
+      "model": "phobert_native_mask",
+      "epoch": 2,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7487480516034889,
+      "macro_f1": 0.7485524473253451,
+      "kendall_tau_b": 0.5137505862192746,
+      "spearman_rho": 0.6201182984688047,
+      "exact_match_count": 64,
+      "exact_match": 0.05456095481670929,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_2_native_mask_predictions.csv"
+    },
+    {
+      "model": "qwen_lora",
+      "epoch": 2,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7455808708917853,
+      "macro_f1": 0.7455754252832656,
+      "kendall_tau_b": 0.5101011571546631,
+      "spearman_rho": 0.6166541380088364,
+      "exact_match_count": 60,
+      "exact_match": 0.05115089514066496,
+      "predictions": "model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_2_test/predictions.csv"
+    },
+    {
+      "model": "lstm",
+      "epoch": 2,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.6886711106689218,
+      "macro_f1": 0.6886578885237727,
+      "kendall_tau_b": 0.3962906556991303,
+      "spearman_rho": 0.49401058275567444,
+      "exact_match_count": 51,
+      "exact_match": 0.043478260869565216,
+      "predictions": "model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_2_test_predictions.csv"
+    },
+    {
+      "model": "phobert",
+      "epoch": 3,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7338407455311245,
+      "macro_f1": 0.7338402167703394,
+      "kendall_tau_b": 0.4886422834166202,
+      "spearman_rho": 0.5950705309393356,
+      "exact_match_count": 54,
+      "exact_match": 0.04603580562659847,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_3_all_digits_predictions.csv"
+    },
+    {
+      "model": "phobert_native_mask",
+      "epoch": 3,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7429111531190926,
+      "macro_f1": 0.7429102977589592,
+      "kendall_tau_b": 0.5070296394045171,
+      "spearman_rho": 0.6139311404522991,
+      "exact_match_count": 63,
+      "exact_match": 0.05370843989769821,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_3_native_mask_predictions.csv"
+    },
+    {
+      "model": "qwen_lora",
+      "epoch": 3,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7406228235996418,
+      "macro_f1": 0.7405587122795754,
+      "kendall_tau_b": 0.49696461365118205,
+      "spearman_rho": 0.6048650606323233,
+      "exact_match_count": 50,
+      "exact_match": 0.042625745950554135,
+      "predictions": "model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_3_test/predictions.csv"
+    },
+    {
+      "model": "lstm",
+      "epoch": 3,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.6955029350313402,
+      "macro_f1": 0.6954905241899912,
+      "kendall_tau_b": 0.4119119854478169,
+      "spearman_rho": 0.5102064570859074,
+      "exact_match_count": 55,
+      "exact_match": 0.04688832054560955,
+      "predictions": "model/evaluations/ranking_metrics_20261112_01/lstm_holdout/epoch_3_test_predictions.csv"
+    },
+    {
+      "model": "phobert",
+      "epoch": 4,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7357808509932676,
+      "macro_f1": 0.7357802090450387,
+      "kendall_tau_b": 0.49469180069898394,
+      "spearman_rho": 0.6000467523305337,
+      "exact_match_count": 62,
+      "exact_match": 0.05285592497868713,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_4_all_digits_predictions.csv"
+    },
+    {
+      "model": "phobert_native_mask",
+      "epoch": 4,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.743574437037774,
+      "macro_f1": 0.743573915557294,
+      "kendall_tau_b": 0.5066490244289393,
+      "spearman_rho": 0.6134868811430984,
+      "exact_match_count": 63,
+      "exact_match": 0.05370843989769821,
+      "predictions": "model/evaluations/phobert_clean_test_20261231_01/epoch_4_native_mask_predictions.csv"
+    },
+    {
+      "model": "qwen_lora",
+      "epoch": 4,
+      "selected_on_validation": false,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.7379365237289822,
+      "macro_f1": 0.7379311137504478,
+      "kendall_tau_b": 0.49017612114293996,
+      "spearman_rho": 0.5968476208604744,
+      "exact_match_count": 49,
+      "exact_match": 0.041773231031543054,
+      "predictions": "model/evaluations/ranking_metrics_20261112_01/qwen_ft_epoch_4_test/predictions.csv"
+    },
+    {
+      "model": "lstm",
+      "epoch": 4,
+      "selected_on_validation": true,
+      "pairs": 60306,
+      "people": 1173,
+      "accuracy": 0.6983550558816701,
+      "macro_f1": 0.6983550120052953,
+      "kendall_tau_b": 0.4100701930416912,
+      "spearman_rho": 0.5102522830870748,
+      "exact_match_count": 49,
+      "exact_match": 0.041773231031543054,
+      "predictions": "model/evaluations/lstm_qwen_train_test_20261105_01/lstm/test_predictions.csv"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "phobert - qwen_lora",
+      "metric": "accuracy",
+      "difference": -0.0059032268762644335,
+      "ci95": [
+        -0.01111575991412492,
+        -0.0005570548499164025
+      ]
+    },
+    {
+      "comparison": "phobert - qwen_lora",
+      "metric": "kendall_tau_b",
+      "difference": -0.00839072703290078,
+      "ci95": [
+        -0.02141193219392319,
+        0.0045823284430404
+      ]
+    },
+    {
+      "comparison": "phobert - lstm",
+      "metric": "accuracy",
+      "difference": 0.03790667595264152,
+      "ci95": [
+        0.031098208633709833,
+        0.04473465011300545
+      ]
+    },
+    {
+      "comparison": "phobert - lstm",
+      "metric": "kendall_tau_b",
+      "difference": 0.08565640454317364,
+      "ci95": [
+        0.07069964298565845,
+        0.10020135390878622
+      ]
+    },
+    {
+      "comparison": "phobert - phobert_native_mask",
+      "metric": "accuracy",
+      "difference": -0.00877192982456143,
+      "ci95": [
+        -0.011318173992324324,
+        -0.006273413413218166
+      ]
+    },
+    {
+      "comparison": "phobert - phobert_native_mask",
+      "metric": "kendall_tau_b",
+      "difference": -0.013723190326013213,
+      "ci95": [
+        -0.0195068917632783,
+        -0.007975719966688341
+      ]
+    }
+  ],
+  "bootstrap": "10000 paired resamples of people, seed 42; epoch selected on validation"
+}
